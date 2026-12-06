@@ -1,0 +1,26 @@
+{
+ "pretix": "2027.1.0.dev0",
+ "commit": "028730ff34a8c6c3e2f95619a3866379c6031807 (master 2c580d02ef8d21c522b160534af4157cafd587b8 + PR)",
+ "python": "3.13.18",
+ "django": "5.2.20",
+ "drf": "3.18.3",
+ "db": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+ "cpu": "AMD EPYC",
+ "nproc": 2,
+ "debug": false,
+ "n": 300,
+ "warmup": 10,
+ "positions": 2,
+ "mail": false,
+ "seed": 1,
+ "variants": [
+  "original",
+  "patched"
+ ]
+}
+
+variant      n  queries   p50 ms   p90 ms  mean ms   stdev
+original   300       83    188.0    198.4    191.8    39.5
+patched    300       74    160.2    169.6    161.5     6.9
+
+response bodies identical (volatile fields removed): True
