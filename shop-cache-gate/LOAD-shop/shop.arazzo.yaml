@@ -1,0 +1,174 @@
+arazzo: "1.1.0"
+info: {title: "shop catalog", version: "1"}
+sourceDescriptions:
+  - {name: target, url: "./openapi.yaml", type: openapi}
+workflows:
+  - workflowId: browse
+    summary: "Open a category and a random page of it"
+    inputs: {type: object, properties: {key: {type: string}, category: {type: object}, offset: {type: integer}}}
+    steps:
+      - stepId: regions
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1regions/get"
+        parameters:
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {region: "$response.body#/regions/0/id"}
+      - stepId: categories
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1product-categories/get"
+        parameters:
+          - {name: "limit", in: query, value: 50}
+          - {name: "fields", in: query, value: "id"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {list: "$response.body#/product_categories"}
+      - stepId: page
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products/get"
+        parameters:
+          - {name: "category_id[]", in: query, value: "$inputs.category#/id"}
+          - {name: "limit", in: query, value: 24}
+          - {name: "offset", in: query, value: "$inputs.offset"}
+          - {name: "fields", in: query, value: "id,title,handle,thumbnail,*variants.calculated_price"}
+          - {name: "region_id", in: query, value: "$steps.regions.outputs.region"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: product
+    summary: "Open a category and one of its products"
+    inputs: {type: object, properties: {key: {type: string}, category: {type: object}, product: {type: object}}}
+    steps:
+      - stepId: regions
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1regions/get"
+        parameters:
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {region: "$response.body#/regions/0/id"}
+      - stepId: categories
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1product-categories/get"
+        parameters:
+          - {name: "limit", in: query, value: 50}
+          - {name: "fields", in: query, value: "id"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {list: "$response.body#/product_categories"}
+      - stepId: first
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products/get"
+        parameters:
+          - {name: "category_id[]", in: query, value: "$inputs.category#/id"}
+          - {name: "limit", in: query, value: 24}
+          - {name: "fields", in: query, value: "id"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {items: "$response.body#/products"}
+      - stepId: detail
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products~1{id}/get"
+        parameters:
+          - {name: id, in: path, value: "$inputs.product#/id"}
+          - {name: region_id, in: query, value: "$steps.regions.outputs.region"}
+          - {name: fields, in: query, value: "*variants.calculated_price,*images"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {variant: "$response.body#/product/variants/0/id"}
+
+  - workflowId: search
+    summary: "Search the catalog"
+    inputs: {type: object, properties: {key: {type: string}, term: {type: object}}}
+    steps:
+      - stepId: regions
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1regions/get"
+        parameters:
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {region: "$response.body#/regions/0/id"}
+      - stepId: search
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products/get"
+        parameters:
+          - {name: "q", in: query, value: "$inputs.term#/term"}
+          - {name: "limit", in: query, value: 24}
+          - {name: "fields", in: query, value: "id,title,handle,thumbnail,*variants.calculated_price"}
+          - {name: "region_id", in: query, value: "$steps.regions.outputs.region"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: cart
+    summary: "Open a product and put it in a new cart"
+    inputs: {type: object, properties: {key: {type: string}, category: {type: object}, product: {type: object}}}
+    steps:
+      - stepId: regions
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1regions/get"
+        parameters:
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {region: "$response.body#/regions/0/id"}
+      - stepId: categories
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1product-categories/get"
+        parameters:
+          - {name: "limit", in: query, value: 50}
+          - {name: "fields", in: query, value: "id"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {list: "$response.body#/product_categories"}
+      - stepId: first
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products/get"
+        parameters:
+          - {name: "category_id[]", in: query, value: "$inputs.category#/id"}
+          - {name: "limit", in: query, value: 24}
+          - {name: "fields", in: query, value: "id"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {items: "$response.body#/products"}
+      - stepId: detail
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products~1{id}/get"
+        parameters:
+          - {name: id, in: path, value: "$inputs.product#/id"}
+          - {name: region_id, in: query, value: "$steps.regions.outputs.region"}
+          - {name: fields, in: query, value: "*variants.calculated_price,*images"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {variant: "$response.body#/product/variants/0/id"}
+      - stepId: cart
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1carts/post"
+        parameters:
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        requestBody:
+          contentType: "application/json"
+          payload: {region_id: "$steps.regions.outputs.region", items: [{variant_id: "$steps.detail.outputs.variant", quantity: 1}]}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+x-capacitylab-load:
+  schema: "capacitylab.workload-arazzo/1"
+  region: "fra"
+  model: {kind: open, nominalRate: 10}
+  mix: {browse: 45, product: 25, search: 20, cart: 10}
+  objective: {kind: none}
+  units:
+    browse: {one: "category page", many: "category pages"}
+    product: {one: "product view", many: "product views"}
+    search: {one: search, many: searches}
+    cart: {one: "cart", many: "carts"}
+  inputs:
+    browse:
+      key: {kind: secret, name: SHOP_PUBLISHABLE_KEY}
+      category: {kind: pick, from: "$steps.categories.outputs.list"}
+      offset: {kind: random, min: 0, max: 12}
+    product:
+      key: {kind: secret, name: SHOP_PUBLISHABLE_KEY}
+      category: {kind: pick, from: "$steps.categories.outputs.list"}
+      product: {kind: pick, from: "$steps.first.outputs.items"}
+    search:
+      key: {kind: secret, name: SHOP_PUBLISHABLE_KEY}
+      term: {kind: row, data: search, order: random}
+    cart:
+      key: {kind: secret, name: SHOP_PUBLISHABLE_KEY}
+      category: {kind: pick, from: "$steps.categories.outputs.list"}
+      product: {kind: pick, from: "$steps.first.outputs.items"}
+  secrets: [SHOP_PUBLISHABLE_KEY]
+  correlation:
+    loadRunIdHeader: "x-capacitylab-load-run-id"
+    profile: "capacitylab_target_telemetry"
+    traceContext: "w3c"
+  runs:
+    search:
+      start: 5
+      stages: [5:10s, 5:60s, 10:10s, 10:60s, 20:10s, 20:60s, 30:10s, 30:60s, 40:10s, 40:60s, 60:10s, 60:60s]
+      maxVUs: 800
+      stop: {when: [{p95: 3000ms, errors: 5%}]}

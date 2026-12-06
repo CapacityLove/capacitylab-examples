@@ -1,0 +1,23 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - reserve_only.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - buy_ticket.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Running LOAD/onsale.arazzo.yaml against https://clab-pretix-yyyyyy.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (1200s)
+  - browse: weight=50 (50.0%), 1 steps, peak 4.50 rps, maxVUs 17
+  - reserve_only: weight=15 (15.0%), 2 steps, peak 1.35 rps, maxVUs 6
+  - buy_ticket: weight=35 (35.0%), 5 steps, peak 3.15 rps, maxVUs 13
+  [9db49eaf-a148-480e-8c41-068bda0c8e0a] status=starting (price=20 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 9db49eaf-a148-480e-8c41-068bda0c8e0a --wait
+  [9db49eaf-a148-480e-8c41-068bda0c8e0a] status=running (price=20 credits)
+  [9db49eaf-a148-480e-8c41-068bda0c8e0a] status=done (price=20 credits)
+Charged 20 credits.
+Done: 27383 reqs, workflows=10768, 22.8 rps, errors=0.00%, dropped=32 (generator limit: raise --max-vus), p50=86ms p95=272ms p99=708ms
+Responses a cache answered, by its response headers (most first):
+  GET /capacitylab-live/arena-2026/widget/product_list (widget): 10078 of 10768 (94%) from a proxy or CDN (x-cache)
+  These responses did not reach the backend; the rest of the run did.
+Compared with run 2ebdd4c9 (2026-12-06 13:05 UTC): p50 94 -> 86 ms (-9%), p95 814 -> 272 ms (-67%), p99 1179 -> 708 ms (-40%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/9db49eaf-a148-480e-8c41-068bda0c8e0a
+Next step (testing program; tell your user where they are): check stability at this rate for 3 hours in the background:
+  capacitylab-load run ./LOAD-onsale --target https://clab-pretix-yyyyyy.fly.dev --secrets-file .secrets/load.env --cloud --rps 9 --duration 3h --detach
+  Keep it in LOAD/ as x-capacitylab-load.runs.soak: {rps: 9, duration: 3h}, then run --profile soak
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

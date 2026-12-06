@@ -1,0 +1,231 @@
+Connecting to fdaa:53:db1f:a7b:277:3709:2016:2...
+N=40 pay=default
+step       p50ms   p90ms  queries  sql_ms
+widget      21.5    25.8        2     2.0
+reserve    109.5   113.7       31    32.0
+order      233.1   238.1       65    72.0
+pay        303.4   318.0       64    79.0
+view        91.3    95.7       13    17.0
+
+=== widget: repeated query shapes per request (count/N >= 2) ===
+
+=== widget: cProfile cumulative (per 40 requests) ===
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000    1.172    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:275(get)
+       40    0.000    0.000    1.172    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:182(get)
+       40    0.000    0.000    1.171    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:215(generic)
+       40    0.000    0.000    1.170    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:270(request)
+       40    0.000    0.000    1.170    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:224(request)
+       40    0.000    0.000    1.148    0.029 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:241(get_response)
+       40    0.000    0.000    1.146    0.029 /pretix/src/pretix/helpers/logs.py:61(__call__)
+       40    0.000    0.000    1.136    0.028 /pretix/src/pretix/api/middleware.py:45(__call__)
+       40    0.000    0.000    1.085    0.027 /pretix/src/pretix/control/middleware.py:131(__call__)
+       40    0.000    0.000    1.053    0.026 /pretix/src/pretix/control/middleware.py:225(__call__)
+       40    0.001    0.000    1.038    0.026 /pretix/src/pretix/presale/middleware.py:55(__call__)
+       40    0.002    0.000    0.448    0.011 /pretix/src/pretix/presale/utils.py:252(_detect_event)
+       40    0.000    0.000    0.443    0.011 /pretix/src/pretix/api/middleware.py:130(__call__)
+       40    0.000    0.000    0.407    0.010 /pretix/src/pretix/presale/views/widget.py:445(dispatch)
+       40    0.000    0.000    0.407    0.010 /pretix/src/pretix/presale/views/widget.py:406(get)
+       40    0.001    0.000    0.406    0.010 /pretix/src/pretix/presale/views/widget.py:770(_get_event_view)
+      495    0.001    0.000    0.325    0.001 /usr/local/lib/python3.13/site-packages/django_redis/cache.py:45(_decorator)
+      387    0.001    0.000    0.323    0.001 /usr/local/lib/python3.13/site-packages/redis/client.py:717(execute_command)
+      387    0.003    0.000    0.322    0.001 /usr/local/lib/python3.13/site-packages/redis/client.py:720(_execute_command)
+      372    0.000    0.000    0.321    0.001 /usr/local/lib/python3.13/site-packages/django_redis/cache.py:116(get)
+      372    0.001    0.000    0.320    0.001 /usr/local/lib/python3.13/site-packages/django_redis/cache.py:122(_get)
+      372    0.001    0.000    0.319    0.001 /usr/local/lib/python3.13/site-packages/django_redis/client/default.py:342(get)
+      372    0.000    0.000    0.308    0.001 /usr/local/lib/python3.13/site-packages/redis/commands/core.py:2067(get)
+      774    0.001    0.000    0.282    0.000 /usr/local/lib/python3.13/site-packages/redis/retry.py:101(call_with_retry)
+      387    0.001    0.000    0.281    0.001 /usr/local/lib/python3.13/site-packages/redis/client.py:739(<lambda>)
+      387    0.002    0.000    0.280    0.001 /usr/local/lib/python3.13/site-packages/redis/client.py:679(_send_command_parse_response)
+        3    0.001    0.000    0.263    0.088 /pretix/src/pretix/presale/views/widget.py:298(_get_items)
+        3    0.002    0.001    0.261    0.087 /pretix/src/pretix/presale/productlist.py:57(prepare_item_list_for_shop)
+      387    0.001    0.000    0.258    0.001 /usr/local/lib/python3.13/site-packages/redis/client.py:775(parse_response)
+      387    0.001    0.000    0.255    0.001 /usr/local/lib/python3.13/site-packages/redis/connection.py:1328(read_response)
+
+
+
+=== reserve: repeated query shapes per request (count/N >= 2) ===
+    4.0x  SELECT /* url=api-v1:cartposition-bulk-create */ "pretixbase_event"."id", "pretixbase_event"."organizer_id", "pretixbase_event"."testmode", "pretixbase_event"."name", "pretixbase_event"."slug", "pretixbase_event"."live",
+    2.0x  SELECT /* url=api-v1:cartposition-bulk-create */ "pretixbase_item"."id", "pretixbase_item"."event_id", "pretixbase_item"."category_id", "pretixbase_item"."name", "pretixbase_item"."internal_name", "pretixbase_item"."acti
+    2.0x  SELECT /* url=api-v1:cartposition-bulk-create */ ? AS "a" FROM "pretixbase_itemvariation" INNER JOIN "pretixbase_item" ON ("pretixbase_itemvariation"."item_id" = "pretixbase_item"."id") INNER JOIN "pretixbase_event" ON (
+    2.0x  SELECT /* url=api-v1:cartposition-bulk-create */ ? AS "a" FROM "pretixbase_seatcategorymapping" WHERE ("pretixbase_seatcategorymapping"."product_id" = ? AND "pretixbase_seatcategorymapping"."subevent_id" IS NULL) LIMIT ?
+    2.0x  SET /* url=api-v1:cartposition-bulk-create */ LOCAL lock_timeout = ?;
+    2.0x  INSERT /* url=api-v1:cartposition-bulk-create */ INTO "pretixbase_cartposition" ("subevent_id", "item_id", "variation_id", "price", "price_includes_rounding_correction", "attendee_name_cached", "attendee_name_parts", "at
+    2.0x  SELECT /* url=api-v1:cartposition-bulk-create */ "pretixbase_questionanswer"."id", "pretixbase_questionanswer"."orderposition_id", "pretixbase_questionanswer"."cartposition_id", "pretixbase_questionanswer"."order_id", "p
+    2.0x  SELECT /* url=api-v1:cartposition-bulk-create */ "pretixbase_cartposition"."id", "pretixbase_cartposition"."subevent_id", "pretixbase_cartposition"."item_id", "pretixbase_cartposition"."variation_id", "pretixbase_cartpos
+
+=== reserve: cProfile cumulative (per 40 requests) ===
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000    4.389    0.110 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:281(post)
+       40    0.000    0.000    4.388    0.110 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:195(post)
+       40    0.000    0.000    4.386    0.110 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:215(generic)
+       40    0.000    0.000    4.384    0.110 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:270(request)
+       40    0.000    0.000    4.384    0.110 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:224(request)
+       40    0.000    0.000    4.362    0.109 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:241(get_response)
+       40    0.000    0.000    4.360    0.109 /pretix/src/pretix/helpers/logs.py:61(__call__)
+       40    0.000    0.000    4.349    0.109 /pretix/src/pretix/api/middleware.py:45(__call__)
+       40    0.000    0.000    4.285    0.107 /pretix/src/pretix/control/middleware.py:131(__call__)
+       40    0.000    0.000    4.245    0.106 /pretix/src/pretix/control/middleware.py:225(__call__)
+       40    0.000    0.000    4.229    0.106 /pretix/src/pretix/presale/middleware.py:55(__call__)
+       40    0.001    0.000    4.152    0.104 /pretix/src/pretix/api/middleware.py:130(__call__)
+       40    0.001    0.000    3.977    0.099 /usr/local/lib/python3.13/site-packages/rest_framework/viewsets.py:103(view)
+       40    0.001    0.000    3.976    0.099 /usr/local/lib/python3.13/site-packages/rest_framework/views.py:491(dispatch)
+       40    0.001    0.000    3.692    0.092 /pretix/src/pretix/api/views/cart.py:79(bulk_create)
+       40    0.007    0.000    3.474    0.087 /pretix/src/pretix/api/views/cart.py:119(_create)
+       40    0.001    0.000    1.354    0.034 /pretix/src/pretix/base/services/cart.py:230(_get_quota_availability)
+       40    0.001    0.000    1.353    0.034 /pretix/src/pretix/base/services/quotas.py:121(compute)
+       40    0.005    0.000    1.303    0.033 /pretix/src/pretix/base/services/quotas.py:226(_compute)
+       80    0.001    0.000    1.046    0.013 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:217(is_valid)
+       80    0.001    0.000    1.045    0.013 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:446(run_validation)
+       80    0.000    0.000    0.521    0.007 /pretix/src/pretix/api/serializers/cart.py:260(validate)
+       80    0.003    0.000    0.520    0.007 /pretix/src/pretix/api/serializers/cart.py:94(validate)
+       80    0.005    0.000    0.504    0.006 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:493(to_internal_value)
+       40    0.002    0.000    0.456    0.011 /pretix/src/pretix/base/services/quotas.py:457(_compute_waitinglist)
+      240    0.001    0.000    0.424    0.002 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:237(data)
+       80    0.000    0.000    0.424    0.005 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:583(data)
+       80    0.004    0.000    0.422    0.005 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:530(to_representation)
+      160    0.002    0.000    0.359    0.002 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:377(fields)
+      160    0.014    0.000    0.346    0.002 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:1068(get_fields)
+
+
+
+=== order: repeated query shapes per request (count/N >= 2) ===
+    7.0x  SELECT /* url=api-v1:order-list */ "pretixbase_item"."id", "pretixbase_item"."event_id", "pretixbase_item"."category_id", "pretixbase_item"."name", "pretixbase_item"."internal_name", "pretixbase_item"."active", "pretixba
+    4.0x  SELECT /* url=api-v1:order-list */ "pretixbase_orderpayment"."id", "pretixbase_orderpayment"."local_id", "pretixbase_orderpayment"."state", "pretixbase_orderpayment"."amount", "pretixbase_orderpayment"."order_id", "preti
+    3.0x  SELECT /* url=api-v1:order-list */ "pretixbase_event"."id", "pretixbase_event"."organizer_id", "pretixbase_event"."testmode", "pretixbase_event"."name", "pretixbase_event"."slug", "pretixbase_event"."live", "pretixbase_e
+    3.0x  SELECT /* url=api-v1:order-list */ "pretixbase_quota"."id", "pretixbase_quota"."event_id", "pretixbase_quota"."subevent_id", "pretixbase_quota"."name", "pretixbase_quota"."size", "pretixbase_quota"."ignore_for_event_avai
+    3.0x  SELECT /* url=api-v1:order-list */ "pretixbase_cartposition"."id", "pretixbase_cartposition"."subevent_id", "pretixbase_cartposition"."item_id", "pretixbase_cartposition"."variation_id", "pretixbase_cartposition"."price"
+    3.0x  SELECT /* url=api-v1:order-list */ "pretixbase_questionanswer"."id", "pretixbase_questionanswer"."orderposition_id", "pretixbase_questionanswer"."cartposition_id", "pretixbase_questionanswer"."order_id", "pretixbase_ques
+    2.0x  SELECT /* url=api-v1:order-list */ ? AS "a" FROM "pretixbase_itemvariation" INNER JOIN "pretixbase_item" ON ("pretixbase_itemvariation"."item_id" = "pretixbase_item"."id") INNER JOIN "pretixbase_event" ON ("pretixbase_it
+    2.0x  BEGIN
+    2.0x  SET /* url=api-v1:order-list */ LOCAL lock_timeout = ?;
+    2.0x  SELECT /* url=api-v1:order-list */ ? AS "a" FROM "pretixbase_seatcategorymapping" WHERE ("pretixbase_seatcategorymapping"."product_id" = ? AND "pretixbase_seatcategorymapping"."subevent_id" IS NULL) LIMIT ?
+    2.0x  UPDATE /* url=api-v1:order-list */ "pretixbase_order" SET "last_modified" = ?::timestamptz WHERE "pretixbase_order"."id" = ?
+    2.0x  SELECT /* url=api-v1:order-list */ ? AS "a" FROM "pretixbase_orderposition" INNER JOIN "pretixbase_order" ON ("pretixbase_orderposition"."order_id" = "pretixbase_order"."id") INNER JOIN "pretixbase_event" ON ("pretixbase
+
+=== order: cProfile cumulative (per 40 requests) ===
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000    9.292    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:281(post)
+       40    0.000    0.000    9.292    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:195(post)
+       40    0.000    0.000    9.290    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:215(generic)
+       40    0.000    0.000    9.287    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:270(request)
+       40    0.000    0.000    9.287    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:224(request)
+       40    0.000    0.000    9.265    0.232 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:241(get_response)
+       40    0.000    0.000    9.263    0.232 /pretix/src/pretix/helpers/logs.py:61(__call__)
+       40    0.000    0.000    9.251    0.231 /pretix/src/pretix/api/middleware.py:45(__call__)
+       40    0.000    0.000    9.203    0.230 /pretix/src/pretix/control/middleware.py:131(__call__)
+       40    0.000    0.000    9.176    0.229 /pretix/src/pretix/control/middleware.py:225(__call__)
+       40    0.000    0.000    9.161    0.229 /pretix/src/pretix/presale/middleware.py:55(__call__)
+       40    0.001    0.000    9.135    0.228 /pretix/src/pretix/api/middleware.py:130(__call__)
+       40    0.001    0.000    8.987    0.225 /usr/local/lib/python3.13/site-packages/rest_framework/viewsets.py:103(view)
+       40    0.001    0.000    8.986    0.225 /usr/local/lib/python3.13/site-packages/rest_framework/views.py:491(dispatch)
+       40    0.005    0.000    8.699    0.217 /pretix/src/pretix/api/views/order.py:709(create)
+       40    0.000    0.000    3.381    0.085 /pretix/src/pretix/api/views/order.py:934(perform_create)
+       40    0.002    0.000    3.381    0.085 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:177(save)
+       40    0.018    0.000    3.378    0.084 /pretix/src/pretix/api/serializers/order.py:1323(create)
+  280/160    0.005    0.000    0.895    0.006 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:377(fields)
+       80    0.000    0.000    0.877    0.011 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:583(data)
+  280/160    0.031    0.000    0.877    0.005 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:1068(get_fields)
+       80    0.000    0.000    0.877    0.011 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:237(data)
+   160/40    0.011    0.000    0.876    0.022 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:530(to_representation)
+       40    0.000    0.000    0.873    0.022 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:217(is_valid)
+   160/40    0.001    0.000    0.873    0.022 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:446(run_validation)
+   120/40    0.009    0.000    0.857    0.021 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:493(to_internal_value)
+      240    0.002    0.000    0.745    0.003 /pretix/src/pretix/base/signals.py:150(send)
+   160/80    0.001    0.000    0.717    0.009 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:638(run_validation)
+       40    0.000    0.000    0.716    0.018 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:669(to_internal_value)
+       80    0.000    0.000    0.716    0.009 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:658(run_child_validation)
+
+
+
+=== pay: repeated query shapes per request (count/N >= 2) ===
+    9.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_orderposition"."id", "pretixbase_orderposition"."subevent_id", "pretixbase_orderposition"."item_id", "pretixbase_orderposition"."variation_id", "pretixbase_orderpositio
+    5.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_orderpayment"."id", "pretixbase_orderpayment"."local_id", "pretixbase_orderpayment"."state", "pretixbase_orderpayment"."amount", "pretixbase_orderpayment"."order_id", "
+    4.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_checkin"."id", "pretixbase_checkin"."successful", "pretixbase_checkin"."error_reason", "pretixbase_checkin"."error_explanation", "pretixbase_checkin"."position_id", "pr
+    4.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_item"."id", "pretixbase_item"."event_id", "pretixbase_item"."category_id", "pretixbase_item"."name", "pretixbase_item"."internal_name", "pretixbase_item"."active", "pre
+    3.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_order"."id", "pretixbase_order"."code", "pretixbase_order"."status", "pretixbase_order"."valid_if_pending", "pretixbase_order"."testmode", "pretixbase_order"."organizer
+    3.0x  INSERT /* url=api-v1:order-mark-paid */ INTO "pretixbase_logentry" ("content_type_id", "object_id", "datetime", "user_id", "api_token_id", "device_id", "oauth_application_id", "event_id", "organizer_link_id", "action_typ
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_organizer"."id", "pretixbase_organizer"."name", "pretixbase_organizer"."slug", "pretixbase_organizer"."plugins" FROM "pretixbase_organizer" WHERE "pretixbase_organizer"
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_event"."id", "pretixbase_event"."organizer_id", "pretixbase_event"."testmode", "pretixbase_event"."name", "pretixbase_event"."slug", "pretixbase_event"."live", "pretixb
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_orderfee"."id", "pretixbase_orderfee"."value", "pretixbase_orderfee"."value_includes_rounding_correction", "pretixbase_orderfee"."order_id", "pretixbase_orderfee"."fee_
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_orderrefund"."id", "pretixbase_orderrefund"."local_id", "pretixbase_orderrefund"."state", "pretixbase_orderrefund"."source", "pretixbase_orderrefund"."amount", "pretixb
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_printlog"."id", "pretixbase_printlog"."position_id", "pretixbase_printlog"."successful", "pretixbase_printlog"."datetime", "pretixbase_printlog"."created", "pretixbase_
+    2.0x  SELECT /* url=api-v1:order-mark-paid */ "pretixbase_questionanswer"."id", "pretixbase_questionanswer"."orderposition_id", "pretixbase_questionanswer"."cartposition_id", "pretixbase_questionanswer"."order_id", "pretixbase
+
+=== pay: cProfile cumulative (per 40 requests) ===
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000   12.226    0.306 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:281(post)
+       40    0.000    0.000   12.226    0.306 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:195(post)
+       40    0.000    0.000   12.225    0.306 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:215(generic)
+       40    0.000    0.000   12.223    0.306 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:270(request)
+       40    0.000    0.000   12.222    0.306 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:224(request)
+       40    0.000    0.000   12.199    0.305 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:241(get_response)
+       40    0.000    0.000   12.197    0.305 /pretix/src/pretix/helpers/logs.py:61(__call__)
+       40    0.000    0.000   12.186    0.305 /pretix/src/pretix/api/middleware.py:45(__call__)
+       40    0.000    0.000   12.134    0.303 /pretix/src/pretix/control/middleware.py:131(__call__)
+       40    0.000    0.000   12.103    0.303 /pretix/src/pretix/control/middleware.py:225(__call__)
+       40    0.000    0.000   12.087    0.302 /pretix/src/pretix/presale/middleware.py:55(__call__)
+       40    0.001    0.000   12.057    0.301 /pretix/src/pretix/api/middleware.py:130(__call__)
+       40    0.001    0.000   11.904    0.298 /usr/local/lib/python3.13/site-packages/rest_framework/viewsets.py:103(view)
+       40    0.001    0.000   11.903    0.298 /usr/local/lib/python3.13/site-packages/rest_framework/views.py:491(dispatch)
+       40    0.002    0.000   11.610    0.290 /pretix/src/pretix/api/views/order.py:394(mark_paid)
+       40    0.005    0.000    6.070    0.152 /pretix/src/pretix/base/models/orders.py:1909(confirm)
+       40    0.004    0.000    4.668    0.117 /pretix/src/pretix/base/models/orders.py:1977(_mark_order_paid)
+       80    0.001    0.000    4.243    0.053 /usr/local/lib/python3.13/site-packages/rest_framework/generics.py:79(get_object)
+       80    0.001    0.000    3.591    0.045 /usr/local/lib/python3.13/site-packages/rest_framework/generics.py:13(get_object_or_404)
+       40    0.001    0.000    3.105    0.078 /usr/local/lib/python3.13/site-packages/rest_framework/mixins.py:53(retrieve)
+       40    0.002    0.000    2.811    0.070 /pretix/src/pretix/base/models/orders.py:2044(_send_paid_mail)
+       40    0.001    0.000    1.559    0.039 /pretix/src/pretix/base/models/orders.py:1136(send_mail)
+       40    0.005    0.000    1.362    0.034 /pretix/src/pretix/base/services/mail.py:152(mail)
+       40    0.001    0.000    1.255    0.031 /pretix/src/pretix/base/models/orders.py:1826(_mark_paid_inner)
+       40    0.002    0.000    1.238    0.031 /pretix/src/pretix/base/email.py:241(get_email_context)
+       40    0.003    0.000    1.136    0.028 /pretix/src/pretix/base/email.py:146(render)
+      440    0.003    0.000    1.041    0.002 /pretix/src/pretix/base/signals.py:150(send)
+       40    0.001    0.000    0.935    0.023 /pretix/src/pretix/base/services/placeholders.py:281(render_all)
+      840    0.002    0.000    0.934    0.001 /pretix/src/pretix/base/services/placeholders.py:270(render_placeholder)
+      760    0.002    0.000    0.869    0.001 /pretix/src/pretix/base/services/placeholders.py:104(render)
+
+
+
+=== view: repeated query shapes per request (count/N >= 2) ===
+    2.0x  SELECT /* url=api-v1:order-detail */ "pretixbase_checkin"."id", "pretixbase_checkin"."successful", "pretixbase_checkin"."error_reason", "pretixbase_checkin"."error_explanation", "pretixbase_checkin"."position_id", "preti
+
+=== view: cProfile cumulative (per 40 requests) ===
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000    3.644    0.091 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:275(get)
+       40    0.000    0.000    3.644    0.091 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:182(get)
+       40    0.000    0.000    3.643    0.091 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:215(generic)
+       40    0.000    0.000    3.640    0.091 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:270(request)
+       40    0.000    0.000    3.640    0.091 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:224(request)
+       40    0.000    0.000    3.618    0.090 /usr/local/lib/python3.13/site-packages/rest_framework/test.py:241(get_response)
+       40    0.000    0.000    3.616    0.090 /pretix/src/pretix/helpers/logs.py:61(__call__)
+       40    0.000    0.000    3.604    0.090 /pretix/src/pretix/api/middleware.py:45(__call__)
+       40    0.000    0.000    3.556    0.089 /pretix/src/pretix/control/middleware.py:131(__call__)
+       40    0.000    0.000    3.529    0.088 /pretix/src/pretix/control/middleware.py:225(__call__)
+       40    0.000    0.000    3.513    0.088 /pretix/src/pretix/presale/middleware.py:55(__call__)
+       40    0.001    0.000    3.487    0.087 /pretix/src/pretix/api/middleware.py:130(__call__)
+       40    0.001    0.000    3.337    0.083 /usr/local/lib/python3.13/site-packages/rest_framework/viewsets.py:103(view)
+       40    0.001    0.000    3.336    0.083 /usr/local/lib/python3.13/site-packages/rest_framework/views.py:491(dispatch)
+       40    0.001    0.000    3.043    0.076 /usr/local/lib/python3.13/site-packages/rest_framework/mixins.py:53(retrieve)
+       40    0.001    0.000    2.134    0.053 /usr/local/lib/python3.13/site-packages/rest_framework/generics.py:79(get_object)
+       40    0.000    0.000    1.818    0.045 /usr/local/lib/python3.13/site-packages/rest_framework/generics.py:13(get_object_or_404)
+  160/120    0.003    0.000    0.503    0.004 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:377(fields)
+  160/120    0.020    0.000    0.489    0.004 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:1068(get_fields)
+       40    0.001    0.000    0.482    0.012 /usr/local/lib/python3.13/site-packages/rest_framework/generics.py:107(get_serializer)
+       40    0.001    0.000    0.480    0.012 /pretix/src/pretix/api/serializers/order.py:901(__init__)
+       40    0.000    0.000    0.423    0.011 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:583(data)
+       40    0.000    0.000    0.423    0.011 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:237(data)
+   160/40    0.010    0.000    0.423    0.011 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:530(to_representation)
+       40    0.001    0.000    0.288    0.007 /usr/local/lib/python3.13/site-packages/rest_framework/views.py:405(initial)
+     2760    0.003    0.000    0.276    0.000 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:1257(build_field)
+     2440    0.012    0.000    0.253    0.000 /usr/local/lib/python3.13/site-packages/rest_framework/serializers.py:1280(build_standard_field)
+     2440    0.032    0.000    0.229    0.000 /usr/local/lib/python3.13/site-packages/rest_framework/utils/field_mapping.py:88(get_field_kwargs)
+       40    0.001    0.000    0.222    0.006 /pretix/src/pretix/api/serializers/order.py:549(to_representation)
+       80    0.000    0.000    0.221    0.003 /pretix/src/pretix/api/serializers/order.py:635(to_representation)
+
+

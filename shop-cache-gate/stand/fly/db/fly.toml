@@ -1,0 +1,13 @@
+app = "clab-shop-db-xxxxxx"
+primary_region = "fra"
+[build]
+  image = "postgres:16"
+[env]
+  POSTGRES_USER = "medusa"
+  POSTGRES_DB = "postgres"
+  PGDATA = "/var/lib/postgresql/data/pgdata"
+[mounts]
+  source = "pgdata"
+  destination = "/var/lib/postgresql/data"
+[[vm]]
+  size = "performance-1x"

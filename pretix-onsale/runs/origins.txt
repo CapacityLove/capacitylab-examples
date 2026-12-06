@@ -1,0 +1,172 @@
+Connecting to fdaa:53:db1f:a7b:277:3709:2016:2...
+
+##### reserve: 200, 29 queries
+  SELECT  pretixbase_organizer           api/middleware.py:138 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_teamapitoken        api/auth/token.py:35 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/auth/permission.py:83 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_item                api/views/cart.py:126 < api/views/cart.py:90 < api/middleware.py:141
+  SELECT  pretixbase_event               api/serializers/cart.py:68 < api/views/cart.py:126 < api/views/cart.py:90
+  SELECT  pretixbase_itemvariation       base/models/items.py:968 < api/serializers/cart.py:96 < api/serializers/cart.py:261
+  SELECT  pretixbase_seatcategorymapping api/serializers/cart.py:121 < api/serializers/cart.py:261 < api/views/cart.py:126
+  SELECT  pretixbase_quota               api/serializers/cart.py:166 < api/serializers/cart.py:261 < api/views/cart.py:126
+  SELECT  pretixbase_item                api/views/cart.py:126 < api/views/cart.py:90 < api/middleware.py:141
+  SELECT  pretixbase_event               api/serializers/cart.py:68 < api/views/cart.py:126 < api/views/cart.py:90
+  SELECT  pretixbase_itemvariation       base/models/items.py:968 < api/serializers/cart.py:96 < api/serializers/cart.py:261
+  SELECT  pretixbase_seatcategorymapping api/serializers/cart.py:121 < api/serializers/cart.py:261 < api/views/cart.py:126
+  SET                                    base/services/locking.py:113 < api/views/cart.py:162 < api/views/cart.py:90
+  SELECT                                 base/services/locking.py:114 < api/views/cart.py:162 < api/views/cart.py:90
+  SET                                    base/services/locking.py:115 < api/views/cart.py:162 < api/views/cart.py:90
+  SELECT  pretixbase_quota_items         base/services/quotas.py:254 < base/services/quotas.py:165 < base/services/cart.py:234
+  SELECT  pretixbase_quota_variations    base/services/quotas.py:260 < base/services/quotas.py:165 < base/services/cart.py:234
+  SELECT  pretixbase_orderposition       base/services/quotas.py:351 < base/services/quotas.py:266 < base/services/quotas.py:165
+  SELECT  pretixbase_voucher             base/services/quotas.py:406 < base/services/quotas.py:273 < base/services/quotas.py:165
+  SELECT  pretixbase_cartposition        base/services/quotas.py:445 < base/services/quotas.py:280 < base/services/quotas.py:165
+  SELECT  pretixbase_event               base/services/quotas.py:458 < base/services/quotas.py:288 < base/services/quotas.py:165
+  SELECT  pretixbase_organizer           base/services/quotas.py:458 < base/services/quotas.py:288 < base/services/quotas.py:165
+  SELECT  pretixbase_waitinglistentry    base/services/quotas.py:481 < base/services/quotas.py:288 < base/services/quotas.py:165
+  INSERT  pretixbase_cartposition        base/models/orders.py:1669 < base/models/orders.py:3292 < api/serializers/cart.py:193
+  SELECT  pretixbase_questionanswer      api/views/cart.py:238 < api/views/cart.py:90 < api/middleware.py:141
+  SELECT  pretixbase_cartposition        api/views/cart.py:239 < api/views/cart.py:90 < api/middleware.py:141
+  INSERT  pretixbase_cartposition        base/models/orders.py:1669 < base/models/orders.py:3292 < api/serializers/cart.py:193
+  SELECT  pretixbase_questionanswer      api/views/cart.py:238 < api/views/cart.py:90 < api/middleware.py:141
+  SELECT  pretixbase_cartposition        api/views/cart.py:239 < api/views/cart.py:90 < api/middleware.py:141
+
+##### order: 201, 61 queries
+  SELECT  pretixbase_organizer           api/middleware.py:138 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_teamapitoken        api/auth/token.py:35 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/auth/permission.py:83 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_saleschannel        api/views/order.py:713 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_item                api/views/order.py:713 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/serializers/order.py:1091 < api/views/order.py:713 < api/middleware.py:141
+  SELECT  pretixbase_itemvariation       base/models/items.py:968 < api/serializers/order.py:1119 < api/views/order.py:713
+  SELECT  pretixbase_item                api/views/order.py:713 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/serializers/order.py:1091 < api/views/order.py:713 < api/middleware.py:141
+  SELECT  pretixbase_itemvariation       base/models/items.py:968 < api/serializers/order.py:1119 < api/views/order.py:713
+  SELECT  pretixbase_quota               api/serializers/order.py:1375 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_cartposition        api/serializers/order.py:1395 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_item                api/serializers/order.py:1399 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_quota               api/serializers/order.py:1400 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_item                api/serializers/order.py:1399 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_quota               api/serializers/order.py:1400 < api/views/order.py:936 < api/views/order.py:716
+  SET                                    base/services/locking.py:113 < api/serializers/order.py:1421 < api/views/order.py:936
+  SELECT                                 base/services/locking.py:114 < api/serializers/order.py:1421 < api/views/order.py:936
+  SET                                    base/services/locking.py:115 < api/serializers/order.py:1421 < api/views/order.py:936
+  SELECT  pretixbase_seatcategorymapping api/serializers/order.py:1499 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_seatcategorymapping api/serializers/order.py:1499 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_order               base/models/orders.py:876 < base/models/orders.py:588 < api/serializers/order.py:1584
+  INSERT  pretixbase_order               base/models/orders.py:618 < api/serializers/order.py:1584 < api/views/order.py:936
+  SELECT  pretixbase_discount            base/services/pricing.py:199 < api/serializers/order.py:1659 < api/views/order.py:936
+  SELECT  pretixbase_invoiceaddress      base/models/orders.py:2838 < api/serializers/order.py:1678 < api/views/order.py:936
+  UPDATE                                 base/models/orders.py:618 < base/models/orders.py:626 < base/models/orders.py:2859
+  SELECT  pretixbase_orderposition       base/models/orders.py:2863 < api/serializers/order.py:1697 < api/views/order.py:936
+  SELECT  pretixbase_orderposition       base/models/orders.py:2906 < base/models/orders.py:2882 < api/serializers/order.py:1697
+  INSERT  pretixbase_orderposition       base/models/orders.py:1669 < base/models/orders.py:2894 < api/serializers/order.py:1697
+  UPDATE                                 base/models/orders.py:618 < base/models/orders.py:626 < base/models/orders.py:2859
+  SELECT  pretixbase_orderposition       base/models/orders.py:2863 < api/serializers/order.py:1697 < api/views/order.py:936
+  SELECT  pretixbase_orderposition       base/models/orders.py:2906 < base/models/orders.py:2882 < api/serializers/order.py:1697
+  INSERT  pretixbase_orderposition       base/models/orders.py:1669 < base/models/orders.py:2894 < api/serializers/order.py:1697
+  SELECT  pretixbase_cartposition        api/serializers/order.py:1742 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_questionanswer      api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_cartposition        api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  DELETE  pretixbase_cartposition        api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_cartposition        api/serializers/order.py:1742 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_questionanswer      api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  SELECT  pretixbase_cartposition        api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  DELETE  pretixbase_cartposition        api/serializers/order.py:1743 < api/views/order.py:936 < api/views/order.py:716
+  UPDATE                                 base/models/orders.py:618 < api/serializers/order.py:1828 < api/views/order.py:936
+  SELECT  pretixbase_orderpayment        base/models/orders.py:2090 < api/serializers/order.py:1897 < api/views/order.py:936
+  INSERT  pretixbase_orderpayment        base/models/orders.py:2093 < api/serializers/order.py:1897 < api/views/order.py:936
+  INSERT  pretixbase_transaction         base/models/orders.py:1267 < api/serializers/order.py:1904 < api/views/order.py:936
+  INSERT  pretixbase_logentry            base/models/base.py:165 < api/views/order.py:727 < api/middleware.py:141
+  SELECT  pretixbase_orderpayment        api/views/order.py:734 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderposition       base/services/orders.py:3588 < base/signals.py:167 < api/views/order.py:745
+  SELECT  pretixbase_item                base/services/orders.py:3589 < base/signals.py:167 < api/views/order.py:745
+  SELECT  pretixbase_item                base/services/orders.py:3589 < base/signals.py:167 < api/views/order.py:745
+  SELECT  pretixbase_orderposition       api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_printlog            api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_item                api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_questionanswer      api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:775 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        api/serializers/order.py:752 < api/views/order.py:820 < api/middleware.py:141
+  SELECT  pretixbase_orderpayment        api/serializers/order.py:742 < api/views/order.py:820 < api/middleware.py:141
+  SELECT  pretixbase_orderfee            api/views/order.py:820 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        api/views/order.py:820 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderrefund         api/views/order.py:820 < api/middleware.py:141 < presale/middleware.py:60
+
+##### pay: 200, 60 queries
+  SELECT  pretixbase_organizer           api/middleware.py:138 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_teamapitoken        api/auth/token.py:35 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/auth/permission.py:83 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_order               api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderfee            api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderrefund         api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderposition       api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_printlog            api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_item                api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_questionanswer      api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:396 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        base/models/orders.py:502 < api/views/order.py:401 < api/middleware.py:141
+  SELECT  pretixbase_orderrefund         base/models/orders.py:506 < api/views/order.py:401 < api/middleware.py:141
+  SELECT  pretixbase_orderpayment        api/views/order.py:403 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        base/models/orders.py:1931 < api/views/order.py:437 < api/middleware.py:141
+  UPDATE                                 base/models/orders.py:2093 < base/models/orders.py:1942 < api/views/order.py:437
+  SELECT  pretixbase_orderpayment        base/models/orders.py:1949 < api/views/order.py:437 < api/middleware.py:141
+  SELECT  pretixbase_order               base/models/orders.py:1951 < api/views/order.py:437 < api/middleware.py:141
+  SELECT  pretixbase_event               base/models/base.py:128 < base/models/orders.py:1951 < api/views/order.py:437
+  INSERT  pretixbase_logentry            base/models/base.py:165 < base/models/orders.py:1951 < api/views/order.py:437
+  SELECT  pretixbase_orderpayment        base/models/orders.py:1962 < api/views/order.py:437 < api/middleware.py:141
+  SELECT  pretixbase_orderrefund         base/models/orders.py:1966 < api/views/order.py:437 < api/middleware.py:141
+  SAVEPOINT                                base/models/orders.py:1990 < base/models/orders.py:1974 < api/views/order.py:437
+  SELECT  pretixbase_organizer           base/models/orders.py:979 < base/models/orders.py:1037 < base/models/orders.py:1829
+  UPDATE                                 base/models/orders.py:618 < base/models/orders.py:1838 < base/models/orders.py:1990
+  INSERT  pretixbase_logentry            base/models/base.py:165 < base/models/orders.py:1840 < base/models/orders.py:1990
+  SAVEPOINT                                base/signals.py:167 < base/models/orders.py:1849 < base/models/orders.py:1990
+  SELECT  pretixbase_orderposition       base/services/orders.py:3541 < base/signals.py:167 < base/models/orders.py:1849
+  SELECT  pretixbase_item                base/services/orders.py:3542 < base/signals.py:167 < base/models/orders.py:1849
+  SELECT  pretixbase_item                base/services/orders.py:3542 < base/signals.py:167 < base/models/orders.py:1849
+  RELEASE                                base/signals.py:167 < base/models/orders.py:1849 < base/models/orders.py:1990
+  SAVEPOINT                                base/signals.py:167 < base/models/orders.py:1849 < base/models/orders.py:1990
+  RELEASE                                base/signals.py:167 < base/models/orders.py:1849 < base/models/orders.py:1990
+  RELEASE                                base/models/orders.py:1990 < base/models/orders.py:1974 < api/views/order.py:437
+  SELECT  pretixbase_saleschannel        base/services/invoices.py:543 < base/models/orders.py:1994 < base/models/orders.py:1974
+  SELECT  pretixbase_invoice             base/models/orders.py:1995 < base/models/orders.py:1974 < api/views/order.py:437
+  SELECT  pretixbase_invoice             base/models/orders.py:1996 < base/models/orders.py:1974 < api/views/order.py:437
+  SELECT  pretixbase_invoiceaddress      base/services/placeholders.py:264 < base/services/placeholders.py:242 < base/email.py:242
+  SELECT  pretixbase_eventmetavalue      base/services/placeholders.py:773 < base/signals.py:167 < base/services/placeholders.py:248
+  SELECT  pretixbase_eventmetaproperty   base/services/placeholders.py:777 < base/signals.py:167 < base/services/placeholders.py:248
+  SELECT  pretixbase_orderposition       base/services/placeholders.py:314 < base/services/placeholders.py:105 < base/services/placeholders.py:275
+  SELECT  pretixbase_orderposition       base/services/placeholders.py:314 < base/services/placeholders.py:752 < base/services/placeholders.py:105
+  SELECT  pretixbase_orderposition       base/services/placeholders.py:314 < base/services/placeholders.py:769 < base/services/placeholders.py:105
+  SELECT  pretixbase_orderposition       base/services/placeholders.py:314 < base/services/placeholders.py:769 < base/services/placeholders.py:105
+  SELECT  pretixbase_orderposition       base/email.py:186 < base/services/mail.py:301 < base/models/orders.py:1172
+  INSERT  pretixbase_outgoingmail        base/models/mail.py:207 < base/services/mail.py:318 < base/models/orders.py:1172
+  INSERT  pretixbase_logentry            base/models/base.py:165 < base/models/orders.py:1180 < base/models/orders.py:2049
+  SELECT  pretixbase_orderposition       base/models/orders.py:2024 < base/models/orders.py:1974 < api/views/order.py:437
+  SELECT  pretixbase_order               api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderfee            api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderpayment        api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderrefund         api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_orderposition       api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_printlog            api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_item                api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_questionanswer      api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_checkin             api/views/order.py:446 < api/middleware.py:141 < presale/middleware.py:60
+
+##### view: 200, 13 queries
+  SELECT  pretixbase_organizer           api/middleware.py:138 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_teamapitoken        api/auth/token.py:35 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_event               api/auth/permission.py:83 < api/middleware.py:141 < presale/middleware.py:60
+  SELECT  pretixbase_order               api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_orderfee            api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_orderpayment        api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_orderrefund         api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_orderposition       api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_checkin             api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_printlog            api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_item                api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_questionanswer      api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248
+  SELECT  pretixbase_checkin             api/middleware.py:141 < presale/middleware.py:60 < control/middleware.py:248

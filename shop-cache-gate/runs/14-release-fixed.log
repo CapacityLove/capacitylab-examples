@@ -1,0 +1,36 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - browse.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - search.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Running LOAD/shop.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (300s)
+  profile: release (20 it/s, for 300s, gate errors<1% p95<+20%, tags release, ≈ 5 credits)
+  tags: release
+  - browse: weight=45 (45.0%), 3 steps, peak 9.00 rps, maxVUs 35
+  - product: weight=25 (25.0%), 4 steps, peak 5.00 rps, maxVUs 20
+  - search: weight=20 (20.0%), 2 steps, peak 4.00 rps, maxVUs 16
+  - cart: weight=10 (10.0%), 5 steps, peak 2.00 rps, maxVUs 9
+  [884ceb85-ebdb-462c-b715-c058cc243513] status=starting (price=5 credits, tags release)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 884ceb85-ebdb-462c-b715-c058cc243513 --wait
+  [884ceb85-ebdb-462c-b715-c058cc243513] status=running (price=5 credits, tags release)
+  [884ceb85-ebdb-462c-b715-c058cc243513] status=done (price=5 credits, tags release)
+Charged 5 credits.
+Done: 19498 reqs, workflows=5999, 64.9 rps, errors=0.00%, p50=4ms p95=179ms p99=265ms
+Responses a cache answered, by its response headers (most first):
+  GET /store/regions (regions): 5994 of 5999 (100%) from a proxy or CDN (x-cache)
+  GET /store/product-categories (categories): 4795 of 4800 (100%) from a proxy or CDN (x-cache)
+  GET /store/products (first): 1863 of 2100 (89%) from a proxy or CDN (x-cache)
+  GET /store/products (page): 1143 of 2700 (42%) from a proxy or CDN (x-cache)
+  GET /store/products/{id} (detail): 607 of 2100 (29%) from a proxy or CDN (x-cache)
+  Most responses came from a cache: this run measured the cache, not the backend.
+Compared with run 4e47c06b (2026-12-06 16:10 UTC, pinned baseline): p50 4 -> 4 ms (-2%), p95 189 -> 179 ms (-5%), p99 350 -> 265 ms (-24%), errors 0.00% -> 0.00%
+Report: https://api.capacitylab.dev/reports/884ceb85-ebdb-462c-b715-c058cc243513
+Next step (testing program; tell your user where they are): 14402 of 19498 responses came from a cache (most: a proxy or CDN (x-cache) on GET /store/regions (regions)). This run measured the cache, not the backend: vary the URLs (capacitylab-load check lists the steps that repeat) or test an address the cache does not serve, then smoke again:
+  capacitylab-load run ./LOAD-shop-search --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-large.env --cloud --smoke
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)
+Gate: passed
+  note: run-to-run spread unknown (fewer than 3 comparable runs): every p95 is allowed the same regression
+Markdown summary written to runs/14-release-fixed.md

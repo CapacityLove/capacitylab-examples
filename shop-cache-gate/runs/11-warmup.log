@@ -1,0 +1,25 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - browse.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - search.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Running LOAD/shop.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (90s)
+  tags: warmup
+  - browse: weight=45 (45.0%), 3 steps, peak 0.90 rps, maxVUs 4
+  - product: weight=25 (25.0%), 4 steps, peak 0.50 rps, maxVUs 2
+  - search: weight=20 (20.0%), 2 steps, peak 0.40 rps, maxVUs 2
+  - cart: weight=10 (10.0%), 5 steps, peak 0.20 rps, maxVUs 2
+  [4ea1d863-5554-4fa1-b944-bc77d4e040af] status=starting (price=2 credits, tags warmup)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 4ea1d863-5554-4fa1-b944-bc77d4e040af --wait
+  [4ea1d863-5554-4fa1-b944-bc77d4e040af] status=running (price=2 credits, tags warmup)
+  [4ea1d863-5554-4fa1-b944-bc77d4e040af] status=done (price=2 credits, tags warmup)
+Charged 2 credits.
+Done: 580 reqs, workflows=178, 6.4 rps, errors=0.00%, p50=29ms p95=180ms p99=236ms
+Compared with run 4e47c06b (2026-12-06 16:10 UTC, pinned baseline): p50 4 -> 29 ms (+697%), p95 189 -> 180 ms (-5%), p99 350 -> 236 ms (-32%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/4ea1d863-5554-4fa1-b944-bc77d4e040af
+Next step (testing program; tell your user where they are): a short constant run is not a confirmation: hold the rate for 20 minutes (use 70–80 % of the limit if you found one):
+  capacitylab-load run ./LOAD-shop-search --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-large.env --cloud --rps 2 --duration 20m
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

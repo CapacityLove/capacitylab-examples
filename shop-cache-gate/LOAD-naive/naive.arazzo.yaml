@@ -1,0 +1,44 @@
+arazzo: "1.1.0"
+info: {title: "shop naive", version: "1"}
+sourceDescriptions:
+  - {name: target, url: "./openapi.yaml", type: openapi}
+workflows:
+  - workflowId: home
+    summary: "Home page: category menu and the first product list"
+    inputs: {type: object, properties: {key: {type: string}}}
+    steps:
+      - stepId: categories
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1product-categories/get"
+        parameters:
+          - {name: limit, in: query, value: 50}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: products
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1store~1products/get"
+        parameters:
+          - {name: limit, in: query, value: 24}
+          - {name: fields, in: query, value: "id,title,handle,thumbnail,*variants"}
+          - {name: x-publishable-api-key, in: header, value: "$inputs.key"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+x-capacitylab-load:
+  schema: "capacitylab.workload-arazzo/1"
+  region: "fra"
+  model: {kind: open, nominalRate: 50}
+  mix: {home: 1}
+  objective: {kind: none}
+  units:
+    home: {one: "home page view", many: "home page views"}
+  inputs:
+    home:
+      key: {kind: secret, name: SHOP_PUBLISHABLE_KEY}
+  secrets: [SHOP_PUBLISHABLE_KEY]
+  correlation:
+    loadRunIdHeader: "x-capacitylab-load-run-id"
+    profile: "capacitylab_target_telemetry"
+    traceContext: "w3c"
+  runs:
+    search:
+      start: 25
+      stages: [25:10s, 25:60s, 50:10s, 50:60s, 100:10s, 100:60s, 200:10s, 200:60s, 300:10s, 300:60s]
+      maxVUs: 1000
+      stop: {when: [{p95: 2000ms, errors: 5%}]}

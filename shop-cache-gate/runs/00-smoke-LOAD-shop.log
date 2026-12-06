@@ -1,0 +1,19 @@
+Running LOAD/shop.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (smoke: 1 iter/workflow)
+  - browse: weight=45 (45.0%), 3 steps, 1 iter
+  - product: weight=25 (25.0%), 4 steps, 1 iter
+  - search: weight=20 (20.0%), 2 steps, 1 iter
+  - cart: weight=10 (10.0%), 5 steps, 1 iter
+  [6df40461-deda-4d1e-92f0-c5559d6ca6c5] status=starting (price=1 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 6df40461-deda-4d1e-92f0-c5559d6ca6c5 --wait
+  [6df40461-deda-4d1e-92f0-c5559d6ca6c5] status=running (price=1 credits)
+  [6df40461-deda-4d1e-92f0-c5559d6ca6c5] status=done (price=1 credits)
+Charged 1 credit.
+Done: 14 reqs, workflows=4, 15.7 rps, errors=0.00%, p50=63ms p95=553ms p99=671ms
+Responses a cache answered, by its response headers (most first):
+  GET /store/product-categories (categories): 3 of 3 (100%) from a proxy or CDN (x-cache)
+  GET /store/regions (regions): 1 of 4 (25%) from a proxy or CDN (x-cache)
+  These responses did not reach the backend; the rest of the run did.
+Report: https://api.capacitylab.dev/reports/6df40461-deda-4d1e-92f0-c5559d6ca6c5
+Next step (testing program; tell your user where they are): find the limit with the document's staircase:
+  capacitylab-load run ./LOAD-shop --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-large.env --cloud --profile search
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

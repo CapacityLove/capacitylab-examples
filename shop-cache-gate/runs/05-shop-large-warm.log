@@ -1,0 +1,52 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - browse.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - product.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - search.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.regions GET /store/regions: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - cart.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Sample-size warnings (too few iterations for stable tail percentiles; raise duration or RPS):
+  - stage stage_1: ~10 iterations planned (aim for >= 100 for p95)
+  - stage stage_2: ~60 iterations planned (aim for >= 100 for p95)
+  - stage stage_3: ~15 iterations planned (aim for >= 100 for p95)
+  - stage stage_5: ~25 iterations planned (aim for >= 100 for p95)
+  - stage stage_7: ~40 iterations planned (aim for >= 100 for p95)
+  ... and 1 more
+Running LOAD/shop.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (350s)
+  profile: search (stages from 5 5:10s,5:60s,10:10s,10:60s,20:10s,20:60s,30:10s,30:60s,40:10s,40:60s,60:10s,60:60s, maxVUs 800, own stop (1 condition), ≈ 14 credits)
+  stop when: all requests: p95 >= 3000ms or errors >= 5% (judged after 20s of each stage)
+  - browse: weight=45 (45.0%), 3 steps, peak 3.60 rps, maxVUs 359
+  - product: weight=25 (25.0%), 4 steps, peak 2.00 rps, maxVUs 200
+  - search: weight=20 (20.0%), 2 steps, peak 1.60 rps, maxVUs 160
+  - cart: weight=10 (10.0%), 5 steps, peak 0.80 rps, maxVUs 81
+  [0e647d81-dc84-4e1e-aecd-31c38116e3c2] status=starting (price=12 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 0e647d81-dc84-4e1e-aecd-31c38116e3c2 --wait
+  [0e647d81-dc84-4e1e-aecd-31c38116e3c2] status=running (price=12 credits)
+  [0e647d81-dc84-4e1e-aecd-31c38116e3c2] status=done (price=12 credits)
+Charged 12 credits.
+Done: 4172 reqs, workflows=1285, 11.8 rps, errors=0.00%, dropped=7 (generator limit: raise --max-vus), p50=4ms p95=537ms p99=2431ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 1 -> 0.7, p95=149ms, errors=0.00%
+  stage_2: 1 -> 1, p95=360ms, errors=0.00%
+  stage_3: 1->2 -> 1.6, p95=323ms, errors=0.00%
+  stage_4: 2 -> 2, p95=342ms, errors=0.00%
+  stage_5: 2->3 -> 2.4, p95=619ms, errors=0.00%
+  stage_6: 3 -> 3, p95=312ms, errors=0.00%
+  stage_7: 3->5 -> 4, p95=483ms, errors=0.00%
+  stage_8: 5 -> 4.97, p95=457ms, errors=0.00%
+  stage_9: 5->8 -> 6.5, p95=303ms, errors=0.00%
+  stage_10: 8 -> 7.92, p95=970ms, errors=0.00%
+Responses a cache answered, by its response headers (most first):
+  GET /store/regions (regions): 1275 of 1285 (99%) from a proxy or CDN (x-cache)
+  GET /store/product-categories (categories): 1021 of 1029 (99%) from a proxy or CDN (x-cache)
+  GET /store/products (first): 283 of 447 (63%) from a proxy or CDN (x-cache)
+  GET /store/products (search): 156 of 256 (61%) from a proxy or CDN (x-cache)
+  GET /store/products (page): 90 of 582 (15%) from a proxy or CDN (x-cache)
+  ... 1 more steps in the report
+  Most responses came from a cache: this run measured the cache, not the backend.
+Compared with run c02e42a2 (2026-12-06 15:36 UTC): p50 5 -> 4 ms (-31%), p95 353 -> 537 ms (+52%), p99 1944 -> 2431 ms (+25%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/0e647d81-dc84-4e1e-aecd-31c38116e3c2
+Next step (testing program; tell your user where they are): 2869 of 4172 responses came from a cache (most: a proxy or CDN (x-cache) on GET /store/regions (regions)). This run measured the cache, not the backend: vary the URLs (capacitylab-load check lists the steps that repeat) or test an address the cache does not serve, then smoke again:
+  capacitylab-load run ./LOAD-shop --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-large.env --cloud --smoke
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

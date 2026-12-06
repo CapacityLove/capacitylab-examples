@@ -1,0 +1,19 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - reserve_only.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - buy_ticket.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Running LOAD/onsale.arazzo.yaml against https://clab-pretix-yyyyyy.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (180s)
+  - browse: weight=50 (50.0%), 1 steps, peak 5.00 rps, maxVUs 19
+  - reserve_only: weight=15 (15.0%), 2 steps, peak 1.50 rps, maxVUs 7
+  - buy_ticket: weight=35 (35.0%), 5 steps, peak 3.50 rps, maxVUs 14
+  [01d94ed7-ffd4-48ef-84c3-a6c12b5098bf] status=starting (price=3 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 01d94ed7-ffd4-48ef-84c3-a6c12b5098bf --wait
+  [01d94ed7-ffd4-48ef-84c3-a6c12b5098bf] status=running (price=3 credits)
+  [01d94ed7-ffd4-48ef-84c3-a6c12b5098bf] status=done (price=3 credits)
+Charged 3 credits.
+Done: 4506 reqs, workflows=1782, 24.9 rps, errors=0.00%, dropped=18 (generator limit: raise --max-vus), p50=109ms p95=610ms p99=1459ms
+Compared with run 74db0c52 (2026-12-06 12:36 UTC): p50 182 -> 109 ms (-40%), p95 2946 -> 610 ms (-79%), p99 4904 -> 1459 ms (-70%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/01d94ed7-ffd4-48ef-84c3-a6c12b5098bf
+Next step (testing program; tell your user where they are): a short constant run is not a confirmation: hold the rate for 20 minutes (use 70–80 % of the limit if you found one):
+  capacitylab-load run ./LOAD-onsale --target https://clab-pretix-yyyyyy.fly.dev --secrets-file .secrets/load.env --cloud --rps 10 --duration 20m
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

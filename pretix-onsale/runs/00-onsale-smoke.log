@@ -1,0 +1,17 @@
+Running LOAD/onsale.arazzo.yaml against https://clab-pretix-yyyyyy.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (smoke: 1 iter/workflow)
+  - browse: weight=50 (50.0%), 1 steps, 1 iter
+  - reserve_only: weight=15 (15.0%), 2 steps, 1 iter
+  - buy_ticket: weight=35 (35.0%), 5 steps, 1 iter
+  [b6256957-d893-4596-8162-9802370ce6db] status=starting (price=1 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status b6256957-d893-4596-8162-9802370ce6db --wait
+  [b6256957-d893-4596-8162-9802370ce6db] status=running (price=1 credits)
+  [b6256957-d893-4596-8162-9802370ce6db] status=done (price=1 credits)
+Charged 1 credit.
+Done: 8 reqs, workflows=3, 9.0 rps, errors=0.00%, p50=102ms p95=291ms p99=350ms
+Report: https://api.capacitylab.dev/reports/b6256957-d893-4596-8162-9802370ce6db
+Next step (testing program; tell your user where they are): find the limit with the document's staircase:
+  capacitylab-load run ./LOAD-onsale --target https://clab-pretix-yyyyyy.fly.dev --secrets-file .secrets/load.env --cloud --profile search
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)
+
+Update available: capacitylab-load 0.27.0 -> 0.27.1. Run: curl -fsSL https://capacitylab.dev/install.sh | sh
+(Agents: tell your user and update before the next run; new versions fix bugs and add features.)

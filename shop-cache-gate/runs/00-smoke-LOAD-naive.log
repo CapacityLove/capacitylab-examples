@@ -1,0 +1,11 @@
+Running LOAD/naive.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (smoke: 1 iter/workflow)
+  - home: weight=1 (100.0%), 2 steps, 1 iter
+  [09064c8b-b612-4f62-92f3-aa15fbf07727] status=starting (price=1 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 09064c8b-b612-4f62-92f3-aa15fbf07727 --wait
+  [09064c8b-b612-4f62-92f3-aa15fbf07727] status=done (price=1 credits)
+Charged 1 credit.
+Done: 2 reqs, workflows=1, 9.5 rps, errors=0.00%, p50=74ms p95=82ms p99=83ms
+Report: https://api.capacitylab.dev/reports/09064c8b-b612-4f62-92f3-aa15fbf07727
+Next step (testing program; tell your user where they are): find the limit with the document's staircase:
+  capacitylab-load run ./LOAD-naive --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-large.env --cloud --profile search
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

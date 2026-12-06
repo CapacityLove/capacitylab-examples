@@ -1,0 +1,68 @@
+=== 13:01:15 app
+%Cpu(s): 68.0 us,  8.0 sy,  0.0 ni, 16.0 id,  0.0 wa,  0.0 hi,  8.0 si,  0.0 st 
+  631 pretixu+  20   0  341916 283400  36980 R  33.3   7.1   0:28.15 gunicorn
+  632 pretixu+  20   0  340740 282616  36980 R  33.3   7.0   0:27.69 gunicorn
+  633 pretixu+  20   0  341892 283040  36900 R  25.0   7.1   0:27.81 gunicorn
+  634 pretixu+  20   0  341824 282896  36900 R  25.0   7.0   0:27.67 gunicorn
+  630 pretixu+  20   0  340808 282724  36980 R  16.7   7.0   0:28.63 gunicorn
+=== 13:01:18 db
+idle|Client|ClientRead|4|0.00
+active|-|-|1|0.00
+idle in transaction|Client|ClientRead|1|0.00
+=== 13:01:27 app
+%Cpu(s): 71.4 us,  0.0 sy,  0.0 ni, 19.0 id,  0.0 wa,  0.0 hi,  9.5 si,  0.0 st 
+  632 pretixu+  20   0  342944 284360  36980 R  36.4   7.1   0:31.70 gunicorn
+  633 pretixu+  20   0  343192 284960  36900 S  36.4   7.1   0:32.03 gunicorn
+  634 pretixu+  20   0  344004 285104  36900 R  36.4   7.1   0:31.32 gunicorn
+  631 pretixu+  20   0  344260 285736  36980 R  27.3   7.1   0:32.17 gunicorn
+  630 pretixu+  20   0  343144 285032  36980 R  18.2   7.1   0:32.52 gunicorn
+=== 13:01:30 db
+active|-|-|2|0.10
+idle in transaction|Client|ClientRead|2|0.00
+active|Lock|advisory|1|0.07
+idle|Client|ClientRead|1|0.00
+=== 13:01:39 app
+%Cpu(s): 66.7 us,  4.8 sy,  0.0 ni, 23.8 id,  0.0 wa,  0.0 hi,  4.8 si,  0.0 st 
+  632 pretixu+  20   0  344244 286124  36980 R  45.5   7.1   0:35.34 gunicorn
+  630 pretixu+  20   0  345352 286832  36980 R  36.4   7.1   0:36.41 gunicorn
+  634 pretixu+  20   0  345468 287424  36900 R  36.4   7.2   0:35.02 gunicorn
+  631 pretixu+  20   0  344424 286348  36980 R  27.3   7.1   0:36.12 gunicorn
+  633 pretixu+  20   0  345512 287148  36900 S   9.1   7.2   0:35.89 gunicorn
+=== 13:01:42 db
+idle|Client|ClientRead|3|0.01
+active|-|-|2|0.01
+idle in transaction|Client|ClientRead|1|0.00
+=== 13:01:51 app
+%Cpu(s): 81.8 us,  4.5 sy,  0.0 ni,  9.1 id,  0.0 wa,  0.0 hi,  4.5 si,  0.0 st 
+  630 pretixu+  20   0  345500 287516  36980 S  36.4   7.2   0:39.77 gunicorn
+  632 pretixu+  20   0  345400 286732  36980 R  36.4   7.1   0:39.44 gunicorn
+  633 pretixu+  20   0  346680 288232  36900 R  36.4   7.2   0:39.94 gunicorn
+  634 pretixu+  20   0  346492 288184  36900 R  27.3   7.2   0:38.62 gunicorn
+  631 pretixu+  20   0  344424 286348  36980 R  18.2   7.1   0:39.51 gunicorn
+=== 13:01:54 db
+idle in transaction|Client|ClientRead|3|0.01
+idle|Client|ClientRead|2|0.01
+active|-|-|1|0.00
+=== 13:02:04 app
+%Cpu(s): 76.2 us,  4.8 sy,  0.0 ni, 14.3 id,  0.0 wa,  0.0 hi,  4.8 si,  0.0 st 
+  631 pretixu+  20   0  344424 286348  36980 R  36.4   7.1   0:43.85 gunicorn
+  632 pretixu+  20   0  345400 286740  36980 R  36.4   7.1   0:43.76 gunicorn
+  633 pretixu+  20   0  346680 288248  36900 R  27.3   7.2   0:44.28 gunicorn
+  634 pretixu+  20   0  346492 288188  36900 R  27.3   7.2   0:42.99 gunicorn
+  630 pretixu+  20   0  345500 287524  36980 R  18.2   7.2   0:44.15 gunicorn
+  629 www-data  20   0   23476  12228   1916 S   9.1   0.3   0:01.35 nginx
+=== 13:02:07 db
+idle|Client|ClientRead|3|0.02
+idle in transaction|Client|ClientRead|2|0.00
+active|-|-|1|0.00
+=== 13:02:16 app
+%Cpu(s): 75.0 us,  5.0 sy,  0.0 ni, 10.0 id,  0.0 wa,  0.0 hi, 10.0 si,  0.0 st 
+  631 pretixu+  20   0  344424 286348  36980 R  45.5   7.1   0:48.19 gunicorn
+  633 pretixu+  20   0  346680 288256  36900 R  45.5   7.2   0:48.56 gunicorn
+  632 pretixu+  20   0  345400 286752  36980 S  36.4   7.1   0:48.03 gunicorn
+  630 pretixu+  20   0  345500 287524  36980 R  27.3   7.2   0:48.41 gunicorn
+  634 pretixu+  20   0  346492 288188  36900 R  18.2   7.2   0:47.21 gunicorn
+=== 13:02:19 db
+idle|Client|ClientRead|3|0.01
+idle in transaction|Client|ClientRead|2|0.01
+active|-|-|1|0.00

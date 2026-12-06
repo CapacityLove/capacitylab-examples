@@ -1,0 +1,119 @@
+arazzo: "1.1.0"
+info: {title: "pretix on-sale funnel", version: "1"}
+sourceDescriptions:
+  - {name: target, url: "./openapi.yaml", type: openapi}
+workflows:
+  - workflowId: browse
+    summary: "Look at the hot event's product list"
+    steps:
+      - stepId: widget
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1capacitylab-live~1arena-2026~1widget~1product_list/get"
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: reserve_only
+    summary: "Reserve two GA tickets and leave"
+    inputs: {type: object, properties: {token: {type: string}, cart: {type: string}, email: {type: string}, u: {type: string}}}
+    steps:
+      - stepId: widget
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1capacitylab-live~1arena-2026~1widget~1product_list/get"
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: reserve
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1api~1v1~1organizers~1capacitylab-live~1events~1arena-2026~1cartpositions~1bulk_create~1/post"
+        parameters:
+          - {name: Authorization, in: header, value: "Token {$inputs.token}"}
+        requestBody:
+          contentType: "application/json"
+          payload:
+            - {item: 134, price: "69.00", cart_id: "$inputs.cart"}
+            - {item: 134, price: "69.00", cart_id: "$inputs.cart"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: buy_ticket
+    summary: "Reserve two GA tickets, order and pay"
+    inputs: {type: object, properties: {token: {type: string}, cart: {type: string}, email: {type: string}, u: {type: string}}}
+    steps:
+      - stepId: widget
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1capacitylab-live~1arena-2026~1widget~1product_list/get"
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: reserve
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1api~1v1~1organizers~1capacitylab-live~1events~1arena-2026~1cartpositions~1bulk_create~1/post"
+        parameters:
+          - {name: Authorization, in: header, value: "Token {$inputs.token}"}
+        requestBody:
+          contentType: "application/json"
+          payload:
+            - {item: 134, price: "69.00", cart_id: "$inputs.cart"}
+            - {item: 134, price: "69.00", cart_id: "$inputs.cart"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: order
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1api~1v1~1organizers~1capacitylab-live~1events~1arena-2026~1orders~1/post"
+        parameters:
+          - {name: Authorization, in: header, value: "Token {$inputs.token}"}
+        requestBody:
+          contentType: "application/json"
+          payload:
+            email: "$inputs.email"
+            locale: "en"
+            sales_channel: "web"
+            payment_provider: "manual"
+            send_email: false
+            consume_carts: ["$inputs.cart"]
+            positions: [{item: 134}, {item: 134}]
+        successCriteria: [{condition: "$statusCode == 201"}]
+        outputs: {code: "$response.body#/code"}
+      - stepId: pay
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1api~1v1~1organizers~1capacitylab-live~1events~1arena-2026~1orders~1{code}~1mark_paid~1/post"
+        parameters:
+          - {name: code, in: path, value: "$steps.order.outputs.code"}
+          - {name: Authorization, in: header, value: "Token {$inputs.token}"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: view
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1api~1v1~1organizers~1capacitylab-live~1events~1arena-2026~1orders~1{code}~1/get"
+        parameters:
+          - {name: code, in: path, value: "$steps.order.outputs.code"}
+          - {name: Authorization, in: header, value: "Token {$inputs.token}"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+x-capacitylab-load:
+  schema: "capacitylab.workload-arazzo/1"
+  region: "fra"
+  model: {kind: open, nominalRate: 4}
+  mix: {browse: 50, reserve_only: 15, buy_ticket: 35}
+  objective: {kind: none}
+  units:
+    browse: {one: "product list view", many: "product list views"}
+    reserve_only: {one: reservation, many: reservations}
+    buy_ticket: {one: "paid order", many: "paid orders"}
+  inputs:
+    reserve_only:
+      token: {kind: secret, name: PRETIX_API_TOKEN}
+      u: {kind: uuid}
+      cart: {kind: template, parts: ["clab-", "$inputs.u", "@api"]}
+      email: {kind: template, parts: ["fan-", "$inputs.u", "@example.org"]}
+    buy_ticket:
+      token: {kind: secret, name: PRETIX_API_TOKEN}
+      u: {kind: uuid}
+      cart: {kind: template, parts: ["clab-", "$inputs.u", "@api"]}
+      email: {kind: template, parts: ["fan-", "$inputs.u", "@example.org"]}
+  secrets: [PRETIX_API_TOKEN]
+  checks:
+    reserve_only:
+      reserve:
+        - {kind: json_pointer_equals, pointer: /results/1/success, expected: true}
+    buy_ticket:
+      reserve:
+        - {kind: json_pointer_equals, pointer: /results/1/success, expected: true}
+      view:
+        - {kind: json_pointer_equals, pointer: /status, expected: "p"}
+  correlation:
+    loadRunIdHeader: "x-capacitylab-load-run-id"
+    profile: "capacitylab_target_telemetry"
+    traceContext: "w3c"
+  runs:
+    search:
+      start: 2
+      stages: [2:10s, 2:60s, 4:10s, 4:60s, 6:10s, 6:60s, 8:10s, 8:60s, 10:10s, 10:60s, 15:10s, 15:60s]
+      maxVUs: 400
+      stop:
+        when:
+          - {p95: 5000ms, errors: 5%}

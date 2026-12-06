@@ -1,0 +1,31 @@
+arazzo: "1.1.0"
+info: {title: "pretix widget only", version: "1"}
+sourceDescriptions:
+  - {name: target, url: "./openapi.yaml", type: openapi}
+workflows:
+  - workflowId: browse
+    summary: "Read the hot event's public product list"
+    steps:
+      - stepId: widget
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1capacitylab-live~1arena-2026~1widget~1product_list/get"
+        successCriteria: [{condition: "$statusCode == 200"}]
+x-capacitylab-load:
+  schema: "capacitylab.workload-arazzo/1"
+  region: "fra"
+  model: {kind: open, nominalRate: 40}
+  mix: {browse: 1}
+  objective: {kind: none}
+  units:
+    browse: {one: "product list view", many: "product list views"}
+  correlation:
+    loadRunIdHeader: "x-capacitylab-load-run-id"
+    profile: "capacitylab_target_telemetry"
+    traceContext: "w3c"
+  runs:
+    search:
+      start: 20
+      stages: [20:10s, 20:60s, 40:10s, 40:60s, 80:10s, 80:60s, 120:10s, 120:60s, 160:10s, 160:60s]
+      maxVUs: 800
+      stop:
+        when:
+          - {p95: 2000ms, errors: 5%}

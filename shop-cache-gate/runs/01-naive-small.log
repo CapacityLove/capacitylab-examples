@@ -1,0 +1,32 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - home.categories GET /store/product-categories: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - home.products GET /store/products: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Running LOAD/naive.arazzo.yaml against https://clab-shop-edge-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (350s)
+  profile: search (stages from 25 25:10s,25:60s,50:10s,50:60s,100:10s,100:60s,200:10s,200:60s,300:10s,300:60s, maxVUs 1000, own stop (1 condition), ≈ 12 credits)
+  stop when: all requests: p95 >= 2000ms or errors >= 5% (judged after 20s of each stage)
+  - home: weight=1 (100.0%), 2 steps, peak 300.00 rps, maxVUs 1000
+  [605f3ea3-0a49-4e56-9f3f-2efe75eae440] status=starting (price=12 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 605f3ea3-0a49-4e56-9f3f-2efe75eae440 --wait
+  [605f3ea3-0a49-4e56-9f3f-2efe75eae440] status=running (price=12 credits)
+  [605f3ea3-0a49-4e56-9f3f-2efe75eae440] status=done (price=12 credits)
+Charged 12 credits.
+Done: 91740 reqs, workflows=45870, 262.1 rps, errors=0.00%, p50=3ms p95=4ms p99=5ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 25 -> 24.9, p95=4ms, errors=0.00%
+  stage_2: 25 -> 25, p95=4ms, errors=0.00%
+  stage_3: 25->50 -> 37.5, p95=4ms, errors=0.00%
+  stage_4: 50 -> 50, p95=4ms, errors=0.00%
+  stage_5: 50->100 -> 74.9, p95=4ms, errors=0.00%
+  stage_6: 100 -> 100, p95=4ms, errors=0.00%
+  stage_7: 100->200 -> 149.9, p95=4ms, errors=0.00%
+  stage_8: 200 -> 200, p95=4ms, errors=0.00%
+  stage_9: 200->300 -> 249.8, p95=4ms, errors=0.00%
+  stage_10: 300 -> 300, p95=4ms, errors=0.00%
+Responses a cache answered, by its response headers (most first):
+  GET /store/product-categories (categories): 45842 of 45870 (100%) from a proxy or CDN (x-cache)
+  GET /store/products (products): 45833 of 45870 (100%) from a proxy or CDN (x-cache)
+  Most responses came from a cache: this run measured the cache, not the backend.
+Report: https://api.capacitylab.dev/reports/605f3ea3-0a49-4e56-9f3f-2efe75eae440
+Next step (testing program; tell your user where they are): 91675 of 91740 responses came from a cache (most: a proxy or CDN (x-cache) on GET /store/product-categories (categories)). This run measured the cache, not the backend: vary the URLs (capacitylab-load check lists the steps that repeat) or test an address the cache does not serve, then smoke again:
+  capacitylab-load run ./LOAD-naive --target https://clab-shop-edge-xxxxxx.fly.dev --secrets-file .secrets/load-small.env --cloud --smoke
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

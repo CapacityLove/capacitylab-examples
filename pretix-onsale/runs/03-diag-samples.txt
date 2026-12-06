@@ -1,0 +1,205 @@
+=== 12:46:33 app
+top - 12:46:37 up 1 min,  0 users,  load average: 1.52, 0.46, 0.16
+Tasks:  94 total,   5 running,  89 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 65.2 us,  4.3 sy,  0.0 ni, 26.1 id,  0.0 wa,  0.0 hi,  4.3 si,  0.0 st 
+MiB Mem :   3919.2 total,   2579.7 free,   1333.4 used,    226.0 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2585.8 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  634 pretixu+  20   0  337120 279048  36912 R  36.4   7.0   0:21.55 gunicorn
+  635 pretixu+  20   0  338348 279504  36912 R  27.3   7.0   0:20.18 gunicorn
+  636 pretixu+  20   0  336028 277252  36912 S  27.3   6.9   0:20.41 gunicorn
+  641 pretixu+  20   0  333888 248764  11964 R  27.3   6.2   0:12.93 celery
+  625 pretixu+  20   0  330228 268420  35348 S   9.1   6.7   0:06.04 celery
+    1 root      20   0   10384   5152   4268 S   0.0   0.1   0:00.39 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+=== 12:46:38 db
+idle|Client|ClientRead|4
+active|-|-|1
+=== 12:46:41 dbtop
+top - 12:46:43 up 23 min,  0 users,  load average: 0.35, 0.38, 0.21
+Tasks:  85 total,   1 running,  84 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 30.8 us, 23.1 sy,  0.0 ni, 38.5 id,  0.0 wa,  0.0 hi,  7.7 si,  0.0 st 
+MiB Mem :   1971.2 total,   1371.5 free,    368.4 used,    516.7 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1602.8 avail Mem 
+=== 12:46:49 app
+top - 12:46:52 up 1 min,  0 users,  load average: 1.57, 0.52, 0.19
+Tasks:  94 total,   5 running,  89 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 75.0 us,  0.0 sy,  0.0 ni, 20.0 id,  0.0 wa,  0.0 hi,  5.0 si,  0.0 st 
+MiB Mem :   3919.2 total,   2564.1 free,   1348.9 used,    226.1 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2570.3 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  636 pretixu+  20   0  339556 280768  36912 R  45.5   7.0   0:26.01 gunicorn
+  635 pretixu+  20   0  340708 282600  36912 R  36.4   7.0   0:25.62 gunicorn
+  641 pretixu+  20   0  334912 248952  11964 R  36.4   6.2   0:17.03 celery
+  634 pretixu+  20   0  340632 281860  36912 R  27.3   7.0   0:26.68 gunicorn
+    1 root      20   0   10384   5152   4268 S   0.0   0.1   0:00.45 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+=== 12:46:52 db
+idle|Client|ClientRead|3
+active|-|-|1
+idle in transaction|Client|ClientRead|1
+=== 12:46:55 dbtop
+top - 12:46:58 up 23 min,  0 users,  load average: 0.49, 0.41, 0.22
+Tasks:  85 total,   2 running,  83 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 30.0 us, 30.0 sy,  0.0 ni, 30.0 id,  0.0 wa,  0.0 hi, 10.0 si,  0.0 st 
+MiB Mem :   1971.2 total,   1370.8 free,    368.3 used,    517.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1602.9 avail Mem 
+=== 12:47:05 app
+top - 12:47:08 up 2 min,  0 users,  load average: 1.75, 0.63, 0.23
+Tasks:  94 total,   5 running,  89 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 63.6 us,  9.1 sy,  0.0 ni, 18.2 id,  0.0 wa,  0.0 hi,  9.1 si,  0.0 st 
+MiB Mem :   3919.2 total,   2547.4 free,   1365.5 used,    226.2 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2553.7 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  634 pretixu+  20   0  344120 285508  36912 R  45.5   7.1   0:32.96 gunicorn
+  635 pretixu+  20   0  344252 286100  36912 R  45.5   7.1   0:31.40 gunicorn
+  636 pretixu+  20   0  341940 283560  36912 R  18.2   7.1   0:32.04 gunicorn
+  641 pretixu+  20   0  334912 249152  11964 R  18.2   6.2   0:21.59 celery
+  625 pretixu+  20   0  330228 268448  35348 S   9.1   6.7   0:07.34 celery
+  653 root      20   0    7768   5012   2972 R   9.1   0.1   0:00.01 top
+    1 root      20   0   10392   5156   4268 S   0.0   0.1   0:00.56 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+=== 12:47:08 db
+active|-|-|2
+idle|Client|ClientRead|2
+idle in transaction|Client|ClientRead|1
+=== 12:47:11 dbtop
+top - 12:47:14 up 23 min,  0 users,  load average: 0.67, 0.45, 0.24
+Tasks:  85 total,   4 running,  81 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 36.4 us, 18.2 sy,  0.0 ni, 36.4 id,  0.0 wa,  0.0 hi,  9.1 si,  0.0 st 
+MiB Mem :   1971.2 total,   1368.9 free,    369.3 used,    518.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1601.9 avail Mem 
+=== 12:47:19 app
+top - 12:47:22 up 2 min,  0 users,  load average: 1.79, 0.68, 0.25
+Tasks:  94 total,   4 running,  90 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 68.0 us,  8.0 sy,  0.0 ni, 20.0 id,  0.0 wa,  0.0 hi,  4.0 si,  0.0 st 
+MiB Mem :   3919.2 total,   2536.9 free,   1375.9 used,    226.3 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2543.3 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  634 pretixu+  20   0  345444 287364  36912 S  45.5   7.2   0:38.82 gunicorn
+  636 pretixu+  20   0  344152 285488  36912 R  45.5   7.1   0:37.62 gunicorn
+  641 pretixu+  20   0  334912 249592  11964 R  27.3   6.2   0:25.70 celery
+  635 pretixu+  20   0  345424 286904  36912 R  18.2   7.1   0:36.86 gunicorn
+  625 pretixu+  20   0  330228 268452  35348 S   9.1   6.7   0:07.95 celery
+    1 root      20   0   10392   5156   4268 S   0.0   0.1   0:00.62 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+=== 12:47:23 db
+idle|Client|ClientRead|2
+active|-|-|1
+idle in transaction|Client|ClientRead|1
+=== 12:47:26 dbtop
+top - 12:47:28 up 24 min,  0 users,  load average: 0.52, 0.43, 0.24
+Tasks:  83 total,   1 running,  82 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.3 us, 22.2 sy,  0.0 ni, 44.4 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   1971.2 total,   1371.2 free,    366.1 used,    519.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1605.1 avail Mem 
+=== 12:47:34 app
+top - 12:47:36 up 2 min,  0 users,  load average: 1.89, 0.76, 0.28
+Tasks:  94 total,   4 running,  90 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 60.0 us,  5.0 sy,  0.0 ni, 30.0 id,  0.0 wa,  0.0 hi,  5.0 si,  0.0 st 
+MiB Mem :   3919.2 total,   2530.7 free,   1382.0 used,    226.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2537.2 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  634 pretixu+  20   0  345444 287396  36912 R  54.5   7.2   0:44.10 gunicorn
+  635 pretixu+  20   0  345424 286904  36912 R  45.5   7.1   0:42.11 gunicorn
+  641 pretixu+  20   0  334912 249808  11964 R   9.1   6.2   0:29.75 celery
+    1 root      20   0   10392   5156   4268 S   0.0   0.1   0:00.68 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+=== 12:47:37 db
+idle|Client|ClientRead|3
+active|-|-|1
+=== 12:47:40 dbtop
+top - 12:47:43 up 24 min,  0 users,  load average: 0.55, 0.44, 0.25
+Tasks:  84 total,   1 running,  83 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 18.2 us, 18.2 sy,  0.0 ni, 54.5 id,  0.0 wa,  0.0 hi,  9.1 si,  0.0 st 
+MiB Mem :   1971.2 total,   1367.8 free,    368.7 used,    520.1 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1602.5 avail Mem 
+=== 12:47:48 app
+top - 12:47:51 up 2 min,  0 users,  load average: 2.12, 0.87, 0.33
+Tasks:  94 total,   3 running,  91 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 71.4 us,  4.8 sy,  0.0 ni, 14.3 id,  0.0 wa,  0.0 hi,  9.5 si,  0.0 st 
+MiB Mem :   3919.2 total,   2525.7 free,   1387.0 used,    226.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2532.2 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  634 pretixu+  20   0  345444 287396  36912 R  54.5   7.2   0:49.39 gunicorn
+  636 pretixu+  20   0  344152 285488  36912 R  36.4   7.1   0:48.21 gunicorn
+  641 pretixu+  20   0  335936 249924  11964 S  27.3   6.2   0:33.85 celery
+  635 pretixu+  20   0  345424 286904  36912 S  18.2   7.1   0:47.60 gunicorn
+    1 root      20   0   10392   5156   4268 S   0.0   0.1   0:00.74 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+=== 12:47:51 db
+idle|Client|ClientRead|3
+active|-|-|2
+=== 12:47:54 dbtop
+top - 12:47:57 up 24 min,  0 users,  load average: 0.72, 0.49, 0.26
+Tasks:  84 total,   1 running,  83 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 41.7 us, 16.7 sy,  0.0 ni, 33.3 id,  0.0 wa,  0.0 hi,  8.3 si,  0.0 st 
+MiB Mem :   1971.2 total,   1372.1 free,    360.6 used,    523.8 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1610.7 avail Mem 
+=== 12:48:02 app
+top - 12:48:05 up 3 min,  0 users,  load average: 2.23, 0.96, 0.37
+Tasks:  94 total,   5 running,  89 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 52.6 us, 10.5 sy,  0.0 ni, 36.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3919.2 total,   2518.8 free,   1393.8 used,    226.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2525.4 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  636 pretixu+  20   0  344152 285520  36912 R  45.5   7.1   0:53.63 gunicorn
+  635 pretixu+  20   0  345424 286912  36912 R  36.4   7.1   0:52.74 gunicorn
+  634 pretixu+  20   0  345444 287396  36912 R  18.2   7.2   0:54.81 gunicorn
+  641 pretixu+  20   0  335936 249956  11964 R  18.2   6.2   0:37.90 celery
+  624 root      20   0   39352  30752  12128 S   9.1   0.8   0:01.09 superviso+
+  625 pretixu+  20   0  330228 268460  35348 S   9.1   6.7   0:09.76 celery
+    1 root      20   0   10396   5160   4268 S   0.0   0.1   0:00.83 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+=== 12:48:05 db
+idle|Client|ClientRead|3
+active|-|-|1
+idle in transaction|Client|ClientRead|1
+=== 12:48:09 dbtop
+top - 12:48:11 up 24 min,  0 users,  load average: 0.72, 0.50, 0.27
+Tasks:  83 total,   2 running,  81 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 27.3 us,  9.1 sy,  0.0 ni, 54.5 id,  0.0 wa,  0.0 hi,  9.1 si,  0.0 st 
+MiB Mem :   1971.2 total,   1363.5 free,    356.4 used,    536.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1614.8 avail Mem 
+=== 12:48:17 app
+top - 12:48:20 up 3 min,  0 users,  load average: 2.33, 1.04, 0.40
+Tasks:  94 total,   4 running,  90 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 95.5 us,  4.5 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3919.2 total,   2807.0 free,   1105.5 used,    226.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2813.7 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  670 pretixu+  20   0  362492 226516  32764 R  90.9   5.6   0:02.52 gunicorn
+  672 pretixu+  20   0  208484  89984  15584 R  63.6   2.2   0:00.76 gunicorn
+  667 pretixu+  20   0  402652 270148  36752 R  45.5   6.7   0:05.72 gunicorn
+    1 root      20   0   10396   5160   4268 S   0.0   0.1   0:00.88 init
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+=== 12:48:20 db
+idle|Client|ClientRead|2
+active|-|-|1
+idle in transaction|Client|ClientRead|1
+=== 12:48:23 dbtop
+top - 12:48:26 up 25 min,  0 users,  load average: 0.61, 0.48, 0.27
+Tasks:  84 total,   4 running,  80 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 27.3 us, 36.4 sy,  0.0 ni, 36.4 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   1971.2 total,   1349.2 free,    365.9 used,    541.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1605.3 avail Mem 

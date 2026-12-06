@@ -1,0 +1,42 @@
+warnings: these GET/HEAD steps repeat their URL, so a CDN or proxy cache may answer them and the run measure the cache, not the backend:
+  - browse.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - reserve_only.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+  - buy_ticket.widget GET /capacitylab-live/arena-2026/widget/product_list: the same request every iteration; take a path or query value from an input that changes: a LOAD/data row, uuid, iteration, random, date or pick
+Sample-size warnings (too few iterations for stable tail percentiles; raise duration or RPS):
+  - stage stage_1: ~20 iterations planned (aim for >= 100 for p95)
+  - stage stage_3: ~30 iterations planned (aim for >= 100 for p95)
+  - stage stage_5: ~50 iterations planned (aim for >= 100 for p95)
+  - stage stage_7: ~70 iterations planned (aim for >= 100 for p95)
+  - stage stage_9: ~90 iterations planned (aim for >= 100 for p95)
+Running LOAD/onsale.arazzo.yaml against https://clab-pretix-yyyyyy.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (420s)
+  profile: search (stages from 2 2:10s,2:60s,4:10s,4:60s,6:10s,6:60s,8:10s,8:60s,10:10s,10:60s,15:10s,15:60s, maxVUs 400, own stop (1 condition), ≈ 7 credits)
+  stop when: all requests: p95 >= 5000ms or errors >= 5% (judged after 20s of each stage)
+  - browse: weight=50 (50.0%), 1 steps, peak 7.50 rps, maxVUs 199
+  - reserve_only: weight=15 (15.0%), 2 steps, peak 2.25 rps, maxVUs 61
+  - buy_ticket: weight=35 (35.0%), 5 steps, peak 5.25 rps, maxVUs 140
+  [0a03ccdf-3a1c-4d09-9be7-cb0883ba1bcc] status=starting (price=7 credits)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 0a03ccdf-3a1c-4d09-9be7-cb0883ba1bcc --wait
+  [0a03ccdf-3a1c-4d09-9be7-cb0883ba1bcc] status=running (price=7 credits)
+  [0a03ccdf-3a1c-4d09-9be7-cb0883ba1bcc] status=done (price=7 credits)
+Charged up to 7 credits: the refund for the minutes that did not run is written a few seconds after the result (capacitylab-load me shows the balance).
+Stopped by SLO at stage_12: all requests: p95 5334 ms >= 5000 ms
+Done: 6259 reqs, workflows=2469, 16.1 rps, errors=0.00%, dropped=54 (generator limit: raise --max-vus), p50=96ms p95=364ms p99=4313ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 2 -> 1.7, p95=2209ms, errors=0.00%
+  stage_2: 2 -> 2, p95=224ms, errors=0.00%
+  stage_3: 2->4 -> 3.1, p95=224ms, errors=0.00%
+  stage_4: 4 -> 4, p95=226ms, errors=0.00%
+  stage_5: 4->6 -> 4.9, p95=247ms, errors=0.00%
+  stage_6: 6 -> 6, p95=249ms, errors=0.00%
+  stage_7: 6->8 -> 7.1, p95=252ms, errors=0.00%
+  stage_8: 8 -> 8, p95=248ms, errors=0.00%
+  stage_9: 8->10 -> 8.9, p95=302ms, errors=0.00%
+  stage_10: 10 -> 10, p95=259ms, errors=0.00%
+  stage_11: 10->15 -> 12.6, p95=316ms, errors=0.00%
+  stage_12: 15 -> 10.25, p95=5334ms, errors=0.00%
+Compared with run 74db0c52 (2026-12-06 12:36 UTC): limit 10 -> 10 it/s (0%), p50 182 -> 96 ms (-47%), p95 2946 -> 364 ms (-88%), p99 4904 -> 4313 ms (-12%), errors 0.00% -> 0.00%
+Report: https://api.capacitylab.dev/reports/0a03ccdf-3a1c-4d09-9be7-cb0883ba1bcc
+Next step (testing program; tell your user where they are): confirm 75 % of the last stage that held (stage_10, 10 it/s) for 20 minutes:
+  capacitylab-load run ./LOAD-onsale --target https://clab-pretix-yyyyyy.fly.dev --secrets-file .secrets/load.env --cloud --rps 7.5 --duration 20m
+  Keep it in LOAD/ as x-capacitylab-load.runs.confirm: {rps: 7.5, duration: 20m}, then run --profile confirm
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)

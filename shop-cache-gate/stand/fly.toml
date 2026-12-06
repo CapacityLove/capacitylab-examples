@@ -1,0 +1,13 @@
+app = "clab-shop-xxxxxx"
+primary_region = "fra"
+[build]
+  dockerfile = "Dockerfile"
+[env]
+  HOST = "::"
+  REDIS_URL = "redis://clab-shop-redis-xxxxxx.internal:6379?family=0"
+  STORE_CORS = "*"
+  ADMIN_CORS = "*"
+  AUTH_CORS = "*"
+  MEDUSA_WORKER_MODE = "shared"
+[[vm]]
+  size = "performance-2x"
