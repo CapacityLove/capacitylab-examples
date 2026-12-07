@@ -1,0 +1,29 @@
+Running LOAD/crm.arazzo.yaml against https://clab-crm-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (1140s)
+  profile: confirm (stages from 22 22:30s,22:1110s, maxVUs 600, ≈ 38 credits)
+  tags: confirm
+  - dashboard: weight=40 (40.0%), 4 steps, peak 8.80 rps, maxVUs 240
+  - company: weight=30 (30.0%), 5 steps, peak 6.60 rps, maxVUs 180
+  - search: weight=15 (15.0%), 3 steps, peak 3.30 rps, maxVUs 90
+  - create_deal: weight=15 (15.0%), 3 steps, peak 3.30 rps, maxVUs 90
+  [79a6b983-db5f-4afd-a7ce-ee9a52b48502] status=starting (price=38 credits, tags confirm)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 79a6b983-db5f-4afd-a7ce-ee9a52b48502 --wait
+  [79a6b983-db5f-4afd-a7ce-ee9a52b48502] status=running (price=38 credits, tags confirm)
+  [79a6b983-db5f-4afd-a7ce-ee9a52b48502] status=done (price=38 credits, tags confirm)
+Charged 38 credits.
+Done: 100312 reqs, workflows=25078, 88.0 rps, errors=0.00%, p50=43ms p95=163ms p99=389ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 22 -> 21.87, p95=302ms, errors=0.00%
+  stage_2: 22 -> 22, p95=160ms, errors=0.00%
+Compared with run 57fc5f80 (2026-12-06 19:12 UTC): p50 740 -> 43 ms (-94%), p95 8784 -> 163 ms (-98%), p99 10459 -> 389 ms (-96%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/79a6b983-db5f-4afd-a7ce-ee9a52b48502
+Next step (testing program; tell your user where they are): every stage held, up to 22 it/s, 4.4x the document's nominalRate: no limit was reached. The next run depends on the question your user asked:
+  "How much can it take?" (the limit, the point where it starts to fail): the search is not finished; climb on from 22 it/s until a stage breaks (up to 200 it/s, within the key's 200 it/s for one run; if every stage holds again, climb again from the new top):
+  capacitylab-load run ./LOAD --target https://clab-crm-xxxxxx.fly.dev --secrets-file ./.secrets/load.env --cloud --profile search --start-rps 22 --stages 38:10s,38:275s,66:10s,66:275s,115:10s,115:275s,200:10s,200:275s
+  (or update x-capacitylab-load.runs.search to {start: 22, stages: "38:10s,38:275s,66:10s,66:275s,115:10s,115:275s,200:10s,200:275s"} and run --profile search)
+  "Will it hold N times today's traffic?" with 22 it/s as that target: the goal is met for a short hold; prove it for 20 minutes at that rate:
+  capacitylab-load run ./LOAD --target https://clab-crm-xxxxxx.fly.dev --secrets-file ./.secrets/load.env --cloud --rps 22 --duration 20m
+  (or update x-capacitylab-load.runs.confirm to {rps: 22, duration: 20m} and run --profile confirm)
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)
+
+Update available: capacitylab-load 0.28.2 -> 0.28.3. Run: curl -fsSL https://capacitylab.dev/install.sh | sh
+(Agents: tell your user and update before the next run; new versions fix bugs and add features.)

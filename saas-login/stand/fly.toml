@@ -1,0 +1,35 @@
+app = "clab-crm-xxxxxx"
+primary_region = "fra"
+[build]
+  image = "twentycrm/twenty:v2.68.1"
+[env]
+  NODE_PORT = "3000"
+  SERVER_URL = "https://clab-crm-xxxxxx.fly.dev"
+  REDIS_URL = "redis://clab-crm-redis-xxxxxx.internal:6379?family=6"
+  STORAGE_TYPE = "local"
+  IS_MULTIWORKSPACE_ENABLED = "true"
+  IS_WORKSPACE_CREATION_LIMITED_TO_SERVER_ADMINS = "false"
+  DEFAULT_SUBDOMAIN = "app"
+  NODE_OPTIONS = "--dns-result-order=ipv6first"
+[processes]
+  app = ""
+  worker = "yarn worker:prod"
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+  processes = ["app"]
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 1000
+    hard_limit = 2000
+[[vm]]
+  size = "performance-2x"
+  memory = "4gb"
+  processes = ["app"]
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"
+  processes = ["worker"]

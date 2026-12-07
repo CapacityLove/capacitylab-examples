@@ -1,0 +1,193 @@
+arazzo: "1.1.0"
+info: {title: "twenty crm sessions", version: "1"}
+sourceDescriptions:
+  - {name: target, url: "./openapi.yaml", type: openapi}
+workflows:
+  - workflowId: dashboard
+    summary: "Sign in and open the companies and deals lists"
+    inputs: {type: object, properties: {user: {type: object}, password: {type: string}}}
+    steps:
+      - stepId: login
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($email:String!,$password:String!,$origin:String!){getLoginTokenFromCredentials(email:$email,password:$password,origin:$origin){loginToken{token}}}"
+            variables: {email: "$inputs.user#/email", password: "$inputs.password", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {loginToken: "$response.body#/data/getLoginTokenFromCredentials/loginToken/token"}
+      - stepId: session
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($token:String!,$origin:String!){getAuthTokensFromLoginToken(loginToken:$token,origin:$origin){tokens{accessOrWorkspaceAgnosticToken{token}}}}"
+            variables: {token: "$steps.login.outputs.loginToken", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {token: "$response.body#/data/getAuthTokensFromLoginToken/tokens/accessOrWorkspaceAgnosticToken/token"}
+      - stepId: companies
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1companies/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: limit, in: query, value: 60}
+          - {name: order_by, in: query, value: "createdAt[DescNullsLast]"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {id: "$response.body#/data/companies/0/id"}
+      - stepId: deals
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1opportunities/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: limit, in: query, value: 60}
+          - {name: filter, in: query, value: "stage[eq]:PROPOSAL"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: company
+    summary: "Sign in, open the newest company and its people"
+    inputs: {type: object, properties: {user: {type: object}, password: {type: string}}}
+    steps:
+      - stepId: login
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($email:String!,$password:String!,$origin:String!){getLoginTokenFromCredentials(email:$email,password:$password,origin:$origin){loginToken{token}}}"
+            variables: {email: "$inputs.user#/email", password: "$inputs.password", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {loginToken: "$response.body#/data/getLoginTokenFromCredentials/loginToken/token"}
+      - stepId: session
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($token:String!,$origin:String!){getAuthTokensFromLoginToken(loginToken:$token,origin:$origin){tokens{accessOrWorkspaceAgnosticToken{token}}}}"
+            variables: {token: "$steps.login.outputs.loginToken", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {token: "$response.body#/data/getAuthTokensFromLoginToken/tokens/accessOrWorkspaceAgnosticToken/token"}
+      - stepId: companies
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1companies/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: limit, in: query, value: 60}
+          - {name: order_by, in: query, value: "createdAt[DescNullsLast]"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {id: "$response.body#/data/companies/0/id"}
+      - stepId: company
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1companies~1{id}/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: id, in: path, value: "$steps.companies.outputs.id"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+      - stepId: people
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1people/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: limit, in: query, value: 60}
+          - {name: filter, in: query, value: "companyId[eq]:\"{$steps.companies.outputs.id}\""}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: search
+    summary: "Sign in and search people by email"
+    inputs: {type: object, properties: {user: {type: object}, password: {type: string}, n: {type: integer}}}
+    steps:
+      - stepId: login
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($email:String!,$password:String!,$origin:String!){getLoginTokenFromCredentials(email:$email,password:$password,origin:$origin){loginToken{token}}}"
+            variables: {email: "$inputs.user#/email", password: "$inputs.password", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {loginToken: "$response.body#/data/getLoginTokenFromCredentials/loginToken/token"}
+      - stepId: session
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($token:String!,$origin:String!){getAuthTokensFromLoginToken(loginToken:$token,origin:$origin){tokens{accessOrWorkspaceAgnosticToken{token}}}}"
+            variables: {token: "$steps.login.outputs.loginToken", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {token: "$response.body#/data/getAuthTokensFromLoginToken/tokens/accessOrWorkspaceAgnosticToken/token"}
+      - stepId: search
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1people/get"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+          - {name: limit, in: query, value: 20}
+          - {name: filter, in: query, value: "emails.primaryEmail[ilike]:\"%p{$inputs.n}@%\""}
+        successCriteria: [{condition: "$statusCode == 200"}]
+
+  - workflowId: create_deal
+    summary: "Sign in and create a deal"
+    inputs: {type: object, properties: {user: {type: object}, password: {type: string}}}
+    steps:
+      - stepId: login
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($email:String!,$password:String!,$origin:String!){getLoginTokenFromCredentials(email:$email,password:$password,origin:$origin){loginToken{token}}}"
+            variables: {email: "$inputs.user#/email", password: "$inputs.password", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {loginToken: "$response.body#/data/getLoginTokenFromCredentials/loginToken/token"}
+      - stepId: session
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1metadata/post"
+        requestBody:
+          contentType: "application/json"
+          payload:
+            query: "mutation($token:String!,$origin:String!){getAuthTokensFromLoginToken(loginToken:$token,origin:$origin){tokens{accessOrWorkspaceAgnosticToken{token}}}}"
+            variables: {token: "$steps.login.outputs.loginToken", origin: "$inputs.user#/origin"}
+        successCriteria: [{condition: "$statusCode == 200"}]
+        outputs: {token: "$response.body#/data/getAuthTokensFromLoginToken/tokens/accessOrWorkspaceAgnosticToken/token"}
+      - stepId: create
+        operationPath: "{$sourceDescriptions.target.url}#/paths/~1rest~1opportunities/post"
+        parameters:
+          - {name: Authorization, in: header, value: "Bearer {$steps.session.outputs.token}"}
+        requestBody:
+          contentType: "application/json"
+          payload: {name: "Load test deal", stage: "NEW", amount: {amountMicros: 5000000000, currencyCode: "USD"}}
+        successCriteria: [{condition: "$statusCode == 201"}]
+
+x-capacitylab-load:
+  schema: "capacitylab.workload-arazzo/1"
+  region: "fra"
+  model: {kind: open, nominalRate: 5}
+  mix: {dashboard: 40, company: 30, search: 15, create_deal: 15}
+  objective: {kind: none}
+  units:
+    dashboard: {one: "dashboard view", many: "dashboard views"}
+    company: {one: "company view", many: "company views"}
+    search: {one: search, many: searches}
+    create_deal: {one: "new deal", many: "new deals"}
+  inputs:
+    dashboard:
+      user: {kind: row, data: users, order: random}
+      password: {kind: secret, name: CRM_TEST_PASSWORD}
+    company:
+      user: {kind: row, data: users, order: random}
+      password: {kind: secret, name: CRM_TEST_PASSWORD}
+    search:
+      user: {kind: row, data: users, order: random}
+      password: {kind: secret, name: CRM_TEST_PASSWORD}
+      n: {kind: random, min: 0, max: 799}
+    create_deal:
+      user: {kind: row, data: users, order: random}
+      password: {kind: secret, name: CRM_TEST_PASSWORD}
+  secrets: [CRM_TEST_PASSWORD]
+  correlation:
+    loadRunIdHeader: "x-capacitylab-load-run-id"
+    profile: "capacitylab_target_telemetry"
+    traceContext: "w3c"
+  runs:
+    search:
+      start: 5
+      stages: [5:10s, 5:60s, 10:10s, 10:60s, 15:10s, 15:60s, 20:10s, 20:60s, 25:10s, 25:60s, 30:10s, 30:60s, 40:10s, 40:60s]
+      maxVUs: 600
+      stop: {when: [{p95: 3000ms, errors: 5%}]}
+    confirm:
+      start: 22
+      stages: [22:30s, 22:1110s]
+      maxVUs: 600
+    release:
+      start: 20
+      stages: [20:10s, 20:120s]
+      maxVUs: 600
+      gate: true

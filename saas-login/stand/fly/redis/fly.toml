@@ -1,0 +1,9 @@
+app = "clab-crm-redis-xxxxxx"
+primary_region = "fra"
+[build]
+  image = "redis:7"
+[processes]
+  app = "redis-server --maxmemory-policy noeviction --bind :: --protected-mode no"
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

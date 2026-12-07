@@ -1,0 +1,17 @@
+app = "clab-crm-db-xxxxxx"
+primary_region = "fra"
+[build]
+  image = "postgres:16"
+[env]
+  POSTGRES_USER = "twenty"
+  POSTGRES_DB = "default"
+  PGDATA = "/var/lib/postgresql/data/pgdata"
+[processes]
+  app = "postgres -c shared_buffers=512MB -c max_connections=200 -c shared_preload_libraries=pg_stat_statements -c pg_stat_statements.track=all"
+[mounts]
+  source = "pgdata"
+  destination = "/var/lib/postgresql/data"
+  initial_size = "20gb"
+[[vm]]
+  size = "performance-1x"
+  memory = "2gb"

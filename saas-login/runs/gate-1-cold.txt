@@ -1,0 +1,37 @@
+Running LOAD/crm.arazzo.yaml against https://clab-crm-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (130s)
+  profile: release (stages from 20 20:10s,20:120s, maxVUs 600, gate errors<1% p95<+20%, ≈ 6 credits)
+  tags: release-v2
+  - dashboard: weight=40 (40.0%), 4 steps, peak 8.00 rps, maxVUs 240
+  - company: weight=30 (30.0%), 5 steps, peak 6.00 rps, maxVUs 180
+  - search: weight=15 (15.0%), 3 steps, peak 3.00 rps, maxVUs 90
+  - create_deal: weight=15 (15.0%), 3 steps, peak 3.00 rps, maxVUs 90
+  [b61f1a7b-4727-483e-866e-1f1d6f2c3664] status=starting (price=6 credits, tags release-v2)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status b61f1a7b-4727-483e-866e-1f1d6f2c3664 --wait
+  [b61f1a7b-4727-483e-866e-1f1d6f2c3664] status=running (price=6 credits, tags release-v2)
+  [b61f1a7b-4727-483e-866e-1f1d6f2c3664] status=done (price=6 credits, tags release-v2)
+Charged 6 credits.
+Done: 10331 reqs, workflows=2583, 79.2 rps, errors=0.00%, dropped=17 (generator limit: raise --max-vus), p50=47ms p95=280ms p99=1017ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 20 -> 17.9, p95=1511ms, errors=0.00%
+  stage_2: 20 -> 20.03, p95=175ms, errors=0.00%
+Compared with run b85fed77 (2026-12-06 20:21 UTC): p50 36 -> 47 ms (+30%), p95 142 -> 280 ms (+97%), p99 339 -> 1017 ms (+200%), errors 0.00% -> 0.00%
+Report: https://api.capacitylab.dev/reports/b61f1a7b-4727-483e-866e-1f1d6f2c3664
+Next step (testing program; tell your user where they are): no stage held: search again with a staircase that starts lower
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)
+Gate: FAILED
+  - p95 of all requests 280 ms is 97.04% worse than the baseline's 142 ms (allowed 20% + its spread 6.9% = 26.9%; run b85fed77, previous run)
+  - p95 of POST /metadata (login) 382 ms is 113.11% worse than the baseline's 179 ms (allowed 20% + its spread 10.6% = 30.6%; run b85fed77, previous run)
+  - p95 of POST /metadata (session) 283 ms is 188.89% worse than the baseline's 98 ms (allowed 20% + its spread 13.3% = 33.3%; run b85fed77, previous run)
+  - p95 of GET /rest/companies (companies) 247 ms is 186.84% worse than the baseline's 86 ms (allowed 20% + its spread 8.3% = 28.3%; run b85fed77, previous run)
+  - p95 of GET /rest/opportunities (deals) 201 ms is 250.91% worse than the baseline's 57 ms (allowed 20% + its spread 14.8% = 34.8%; run b85fed77, previous run)
+  - p95 of GET /rest/companies/{id} (company) 178 ms is 255.17% worse than the baseline's 50 ms (allowed 20% + its spread 19.9% = 39.9%; run b85fed77, previous run)
+  - p95 of GET /rest/people (people) 141 ms is 159.45% worse than the baseline's 54 ms (allowed 20% + its spread 15% = 35%; run b85fed77, previous run)
+  - p95 of GET /rest/people (search) 278 ms is 112.45% worse than the baseline's 131 ms (allowed 20% + its spread 21.9% = 41.9%; run b85fed77, previous run)
+  - p95 of POST /rest/opportunities (create) 373 ms is 321.29% worse than the baseline's 89 ms (allowed 20% + its spread 30% = 50%; run b85fed77, previous run)
+  - p95 of workflow dashboard 1296 ms is 130.7% worse than the baseline's 562 ms (allowed 20% + its spread 21% = 41%; run b85fed77, previous run)
+  - p95 of workflow company 1387 ms is 149.35% worse than the baseline's 556 ms (allowed 20% + its spread 29.1% = 49.1%; run b85fed77, previous run)
+  - p95 of workflow search 910 ms is 114.85% worse than the baseline's 423 ms (allowed 20% + its spread 32.2% = 52.2%; run b85fed77, previous run)
+  - p95 of workflow create_deal 1015 ms is 141.8% worse than the baseline's 420 ms (allowed 20% + its spread 26% = 46%; run b85fed77, previous run)
+
+Update available: capacitylab-load 0.28.3 -> 0.28.5. Run: curl -fsSL https://capacitylab.dev/install.sh | sh
+(Agents: tell your user and update before the next run; new versions fix bugs and add features.)

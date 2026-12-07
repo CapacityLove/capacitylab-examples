@@ -1,0 +1,42 @@
+Sample-size warnings (too few iterations for stable tail percentiles; raise duration or RPS):
+  - stage stage_1: ~50 iterations planned (aim for >= 100 for p95)
+  - stage stage_3: ~75 iterations planned (aim for >= 100 for p95)
+Running LOAD/crm.arazzo.yaml against https://clab-crm-xxxxxx.fly.dev via CapacityLab Cloud (https://api.capacitylab.dev, region fra) (490s)
+  profile: search (stages from 5 5:10s,5:60s,10:10s,10:60s,15:10s,15:60s,20:10s,20:60s,25:10s,25:60s,30:10s,30:60s,40:10s,40:60s, maxVUs 600, own stop (1 condition), ≈ 18 credits)
+  stop when: all requests: p95 >= 3000ms or errors >= 5% (judged after 20s of each stage)
+  tags: one-machine
+  - dashboard: weight=40 (40.0%), 4 steps, peak 16.00 rps, maxVUs 240
+  - company: weight=30 (30.0%), 5 steps, peak 12.00 rps, maxVUs 180
+  - search: weight=15 (15.0%), 3 steps, peak 6.00 rps, maxVUs 90
+  - create_deal: weight=15 (15.0%), 3 steps, peak 6.00 rps, maxVUs 90
+  [55c97737-5287-48e2-9996-5ad8ec1e7f2c] status=starting (price=18 credits, tags one-machine)
+  Ctrl+C stops the run. To leave a long run unattended, start it with --detach and check it with: capacitylab-load status 55c97737-5287-48e2-9996-5ad8ec1e7f2c --wait
+  [55c97737-5287-48e2-9996-5ad8ec1e7f2c] status=running (price=18 credits, tags one-machine)
+  [55c97737-5287-48e2-9996-5ad8ec1e7f2c] status=done (price=18 credits, tags one-machine)
+Charged up to 18 credits: the refund for the minutes that did not run is written a few seconds after the result (capacitylab-load me shows the balance).
+Stopped by SLO at stage_8: all requests: p95 3418 ms >= 3000 ms
+Done: 10292 reqs, workflows=2551, 42.2 rps, errors=0.00%, dropped=36 (generator limit: raise --max-vus), p50=54ms p95=1468ms p99=2898ms
+Stages (iterations/s planned -> started, p95, errors):
+  stage_1: 5 -> 4.7, p95=145ms, errors=0.00%
+  stage_2: 5 -> 5, p95=142ms, errors=0.00%
+  stage_3: 5->10 -> 7.5, p95=170ms, errors=0.00%
+  stage_4: 10 -> 10, p95=149ms, errors=0.00%
+  stage_5: 10->15 -> 12.5, p95=161ms, errors=0.00%
+  stage_6: 15 -> 15, p95=228ms, errors=0.00%
+  stage_7: 15->20 -> 17.5, p95=514ms, errors=0.00%
+  stage_8: 20 -> 13.9, p95=3417ms, errors=0.00%
+  stage_9: 20->25 -> not run
+  stage_10: 25 -> not run
+  stage_11: 25->30 -> not run
+  stage_12: 30 -> not run
+  stage_13: 30->40 -> not run
+  stage_14: 40 -> not run
+Compared with run 57fc5f80 (2026-12-06 19:12 UTC): p50 740 -> 54 ms (-93%), p95 8784 -> 1468 ms (-83%), p99 10459 -> 2898 ms (-72%), errors 0.00% -> 0.00% [approximate: different schedule: compare the limit, not latency]
+Report: https://api.capacitylab.dev/reports/55c97737-5287-48e2-9996-5ad8ec1e7f2c
+Next step (testing program; tell your user where they are): confirm 75 % of the last stage that held (stage_6, 15 it/s) for 20 minutes:
+  capacitylab-load run ./LOAD --target https://clab-crm-xxxxxx.fly.dev --secrets-file ./.secrets/load.env --cloud --rps 11.25 --duration 20m
+  Keep it in LOAD/ as x-capacitylab-load.runs.confirm: {rps: 11.25, duration: 20m}, then run --profile confirm
+Program: https://capacitylab.dev/llms.txt (smoke, find the limit, confirm, soak, re-test)
+
+Update available: capacitylab-load 0.28.2 -> 0.28.3. Run: curl -fsSL https://capacitylab.dev/install.sh | sh
+(Agents: tell your user and update before the next run; new versions fix bugs and add features.)
